@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Modeling"
 description: "Surrogate key vs natural key is a decision every data model faces. The practical rule: surrogate keys for dimensions, natural key kept as an attribute."
 date: 2026-04-29
-last_modified_at: 2026-07-26
+last_modified_at: 2026-11-29
 faq:
+  - q: "What is the difference between a surrogate key and a primary key?"
+    a: "They answer different questions. A primary key is a role: the column or columns that uniquely identify a row in a table. A surrogate key is a kind of value: a meaningless, system-generated identifier. A surrogate key is usually chosen as the primary key of a dimension table, but a primary key can just as well be a natural key, such as an ISO country code. The business key is the natural key the source system uses, which a dimension keeps alongside its surrogate for lineage."
   - q: "What is the difference between a surrogate key and a natural key?"
     a: "A natural key comes from the business itself — an email, SKU, or account number. A surrogate key is a meaningless, system-generated identifier the warehouse assigns. The practical rule: use surrogates as dimension primary keys, and keep the natural key as an ordinary attribute for matching back to source systems."
   - q: "Why not just use natural keys as primary keys?"

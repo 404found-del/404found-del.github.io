@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Iceberg and Delta Lake have converged on capabilities — ACID, time travel, deletion vectors. The real decision is your platform and catalog, not the format."
 date: 2026-07-06 09:00:00 +0530
-last_modified_at: 2026-08-08
+last_modified_at: 2026-11-29
 faq:
   - q: "Which is better, Apache Iceberg or Delta Lake?"
     a: "Neither, on raw capabilities — both provide ACID transactions, schema evolution, time travel, and deletion vectors. Delta introduced deletion vectors incrementally from 2.3.0 in 2023, with full MERGE support and on-by-default behaviour landing in 3.1.0; Iceberg standardised them in the v3 spec. The practical answer is platform fit: Delta is the frictionless choice inside Databricks and Fabric; Iceberg is the safer default for open, multi-engine lakehouses because every major platform reads and writes it."
@@ -13,7 +13,7 @@ faq:
   - q: "Is the Iceberg vs Delta decision permanent?"
     a: "Much less than it used to be. UniForm and Apache XTable can translate metadata between formats over the same Parquet files, so a migration no longer means rewriting data. Optimize for your dominant platform today and let interoperability cover the rest."
   - q: "What matters more than the table format?"
-    a: "The catalog — the component that holds each table's pointer and decides who may commit to it. Formats have converged; catalogs (Unity, Polaris, Snowflake Open Catalog, Glue, Nessie) are where governance and the remaining lock-in now live. Choose the catalog as carefully as you once chose the format."
+    a: "The catalog — the component that holds each table's pointer and decides who may commit to it. Formats have converged; catalogs (Unity, Polaris, Snowflake Horizon Catalog, Glue, Nessie) are where governance and the remaining lock-in now live. Choose the catalog as carefully as you once chose the format."
 ---
 
 For years, choosing between **[Apache Iceberg](/glossary/apache-iceberg/)** and **Delta Lake** was the defining
@@ -126,11 +126,12 @@ will affect your compute bill more than the format choice on this page.
 
 Because the formats converged, the strategic weight moved up a layer — to the
 **catalog** that holds each table's atomic pointer and governs who may commit:
-Unity (Databricks), Apache Polaris and Snowflake Open Catalog (the same
-codebase, self-hosted and managed), Glue (AWS), Nessie, and others. Snowflake
-Horizon, often listed alongside these, is the governance suite rather than the
-catalog itself — a distinction worth keeping straight when you compare
-offerings. The catalog is where access control, auditing,
+Unity (Databricks), Apache Polaris (self-hosted, or managed inside Snowflake's
+Horizon Catalog, which now exposes an Iceberg REST endpoint and has replaced
+Open Catalog for new customers), Glue (AWS), Nessie, and others. The two
+head-to-heads that come up most are
+[Polaris vs Unity Catalog](/essays/polaris-vs-unity-catalog/) and
+[Unity Catalog vs Glue](/essays/unity-catalog-vs-glue-catalog/). The catalog is where access control, auditing,
 and cross-engine governance actually happen, and switching catalogs is far more
 painful than translating table metadata. If you're building a
 [lakehouse](/essays/data-lake-vs-lakehouse/) in 2026, and the two head-to-heads

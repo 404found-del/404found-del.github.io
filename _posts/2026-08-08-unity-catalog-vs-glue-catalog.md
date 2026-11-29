@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Glue is the zero-effort default inside AWS; Unity Catalog buys deeper governance for platform commitment. Both now speak Iceberg REST, and they federate."
 date: 2026-08-08 09:00:00 +0530
-last_modified_at: 2026-08-29
+last_modified_at: 2026-11-29
 faq:
   - q: "What is the difference between Unity Catalog and AWS Glue Data Catalog?"
     a: "Glue Data Catalog is a serverless metastore native to AWS, governed by IAM, with crawlers that register tables automatically. Unity Catalog is Databricks' governance layer, now open-sourced under the Linux Foundation, offering fine-grained access control, lineage, and audit across data and AI assets in one place. Glue is the lower-effort choice inside AWS; Unity is the deeper governance choice, priced in platform commitment."
@@ -55,7 +55,8 @@ producers is a genuine reduction in toil.
 
 The governance is IAM-shaped, which is a real strength if your organisation
 already runs on IAM and a real limit otherwise. Table- and column-level control
-means adding Lake Formation on top, and the lineage story is thin. That's fine
+means adding [Lake Formation](/essays/unity-catalog-vs-lake-formation/) on
+top, and the lineage story is thin. That's fine
 until the estate has enough consumers that "who can see this column, and who
 touched it last quarter" becomes a question someone has to answer in writing.
 
@@ -110,7 +111,9 @@ Running Databricks on AWS is not an edge case, and it does not force a choice.
 Unity Catalog ships federation connectors for Glue and Hive Metastore, so an
 existing Glue catalog mounts as a foreign catalog inside Unity, and
 [AWS built federation in the other direction](https://aws.amazon.com/blogs/big-data/access-databricks-unity-catalog-data-using-catalog-federation-in-the-aws-glue-data-catalog/)
-so Glue-side engines can reach Unity-governed tables.
+so Glue-side engines can reach Unity-governed tables. (Moving tables for good
+is covered under [migrating from Glue to Unity Catalog](/essays/unity-catalog-vs-lake-formation/#migrating-from-glue-to-unity-catalog),
+including the one command that silently cuts Athena off.)
 
 The pattern that works: **Unity as the governing catalog for anything new, Glue
 federated in for the legacy estate**, migrating tables when there's a reason
@@ -156,7 +159,8 @@ Databricks on AWS with a legacy Glue estate?
    → Both. Unity governs, Glue federates in. This is the common case.
 
 Deliberately avoiding both vendors' gravity?
-   → Neither — that is the Polaris question, one layer over.
+   → Neither — that is the Polaris question, one layer over:
+     see Polaris vs Unity Catalog.
 ```
 
 The trap worth naming: choosing Unity Catalog for governance you have no

@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "The table format war is settled; the catalog decides governance and lock-in now. How Iceberg catalogs work, compared honestly — and a decision rule that holds."
 date: 2026-07-08 19:00:00 +0530
-last_modified_at: 2026-08-08
+last_modified_at: 2026-11-29
 faq:
   - q: "What does an Iceberg catalog actually do?"
     a: "It holds the authoritative pointer to each table's current metadata file and swaps that pointer atomically on every commit — which is what makes transactions work. On top of that mechanical job, catalogs layer the governance: who may read, write, or commit to which table, from which engine, with what audit trail."
@@ -13,7 +13,7 @@ faq:
   - q: "Can I switch Iceberg catalogs later?"
     a: "Yes, but it's the painful migration in a lakehouse. The data files don't move, but every engine's connection config, all access-control policies, and any audit or lineage history live in the catalog. That switching cost — not the table format — is where lock-in lives in 2026, so choose deliberately."
   - q: "Which Iceberg catalog should I default to?"
-    a: "Match your platform gravity: Unity if you're Databricks-centred, Glue if you're deep in AWS, Polaris (or Snowflake's managed Open Catalog) for a neutral, multi-engine REST catalog, Nessie if you specifically want git-like branching of your whole catalog. Neutral-by-default: Polaris."
+    a: "Match your platform gravity: Unity if you're Databricks-centred, Glue if you're deep in AWS, Polaris (self-hosted, or managed via Snowflake Horizon Catalog or Dremio) for a neutral, multi-engine REST catalog, Nessie if you specifically want git-like branching of your whole catalog. Neutral-by-default: Polaris."
   - q: "Unity Catalog vs Glue Catalog — how do they compare?"
     a: "They're the two gravity choices, and the trade is governance depth versus cloud convenience. Glue is IAM-native, serverless, and near-zero setup inside AWS, but its governance is thinner and it deepens your commitment to one cloud. Unity brings much richer governance — lineage, fine-grained policies, audit in one place — priced in Databricks commitment. Teams running Databricks on AWS commonly use both: Unity as the governing catalog, with Glue federated in for legacy tables."
 ---
@@ -53,7 +53,7 @@ documentation for humans.)
 | **Formats** | Delta, Iceberg, Hudi | Iceberg only | Iceberg + others | Iceberg |
 | **Iceberg REST spec** | Yes, endpoint | Yes — reference implementation | Yes | Yes |
 | **Access control** | Strong, platform-integrated | Granular, engine-neutral | IAM-based | Basic |
-| **Managed offering** | Databricks | Snowflake Open Catalog | AWS | Dremio |
+| **Managed offering** | Databricks | Snowflake Horizon Catalog; Dremio Catalog | AWS | Dremio |
 | **Distinctive strength** | Lineage + governance in one platform | Neutrality | Zero-effort if you're on AWS | Git-like branches and tags |
 | **Gravity** | Databricks | None — that's the point | AWS | Dremio / advanced teams |
 
@@ -148,9 +148,13 @@ younger, and you'll assemble more of the surrounding tooling yourself.
 against a branch of production data, then merge) — a genuinely distinctive
 capability that most teams don't need yet.
 
-Two of these pairings come up often enough to deserve their own treatment:
+Four of these pairings come up often enough to deserve their own treatment:
 [Unity Catalog vs AWS Glue](/essays/unity-catalog-vs-glue-catalog/), where the
-answer for Databricks-on-AWS estates is usually *both*, and
+answer for Databricks-on-AWS estates is usually *both*;
+[Unity Catalog vs Lake Formation](/essays/unity-catalog-vs-lake-formation/),
+which is really Unity against Glue *plus* its permission layer;
+[Polaris vs Unity Catalog](/essays/polaris-vs-unity-catalog/), where "which is
+more open" has a different answer at each layer; and
 [Apache Polaris vs Nessie](/essays/apache-polaris-vs-nessie/), where the merger
 announced in 2024 still has not happened despite most guidance assuming it did.
 

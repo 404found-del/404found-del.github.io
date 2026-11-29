@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Polaris and Nessie were announced as merging in 2024. They didn't. Here's where each actually stands in 2026, and which one your estate should run."
 date: 2026-08-08 11:00:00 +0530
-last_modified_at: 2026-08-08
+last_modified_at: 2026-11-29
 faq:
   - q: "What is the difference between Apache Polaris and Nessie?"
     a: "Both are open-source Iceberg catalogs, but they optimize for different things. Polaris is built around the Iceberg REST specification, centralized role-based access control, and credential vending, aimed at broad multi-engine interoperability. Nessie adds a Git-like model over the catalog: branches, tags, commits, and multi-table transactions, so you can isolate and roll back changes across many tables at once."
@@ -13,7 +13,7 @@ faq:
   - q: "Which Iceberg catalog should I choose, Polaris or Nessie?"
     a: "Default to Polaris. It is the neutral, spec-faithful REST catalog with the broader engine ecosystem and the more conventional governance model, and it now has ASF graduation behind it. Choose Nessie when you specifically want catalog-level branching — testing a pipeline against a branch of production data, or committing changes across several tables atomically. That capability is genuinely distinctive and most teams do not need it."
   - q: "Is Apache Polaris the same as Snowflake Open Catalog?"
-    a: "Snowflake Open Catalog is Snowflake's managed service built on Polaris; Apache Polaris is the open-source project it came from and which Snowflake donated to the ASF. Running Open Catalog means running Polaris without operating it yourself. Snowflake Horizon, often listed alongside these, is the governance suite rather than the catalog."
+    a: "Snowflake Open Catalog is Snowflake's managed service built on Polaris; Apache Polaris is the open-source project it came from and which Snowflake donated to the ASF. Open Catalog no longer accepts new customers: Snowflake now directs them to Horizon Catalog, which integrates Polaris and exposes an Iceberg REST endpoint for external engines. Existing Open Catalog customers keep it, and Dremio Catalog is another managed service built on Polaris."
 ---
 
 Start with the thing most comparisons of these two get wrong. In 2024 it was
@@ -46,7 +46,7 @@ don't need.**
 | **Multi-table transactions** | No | Yes — that is the point |
 | **Branch / tag / rollback** | No | Yes |
 | **Engine ecosystem** | Broad: Spark, Flink, Trino, Doris, DuckDB, Presto, Starburst | Narrower, Dremio-centred |
-| **Managed option** | Snowflake Open Catalog | Dremio |
+| **Managed option** | Snowflake Horizon Catalog; Dremio Catalog | Dremio |
 | **Choose it when** | You want a neutral default | You want data as branchable state |
 | **Fails by** | Being unremarkable, which is the goal | Solving a problem you don't have |
 
@@ -93,9 +93,11 @@ with the Apache Software Foundation with contributions from multiple vendors, it
 has graduated, and it has a predictable release cadence. If your reason for
 avoiding Unity Catalog and Glue is that you don't want a single vendor holding the
 component you cannot casually swap, Polaris is the answer that reasoning points
-to. Snowflake's managed
-[Open Catalog](https://www.snowflake.com/en/blog/polaris-catalog-open-source/) is
-the same codebase operated for you.
+to. Managed Polaris now comes through Snowflake's Horizon Catalog, which
+[replaced Open Catalog for new customers](https://docs.snowflake.com/en/user-guide/opencatalog/overview),
+or through Dremio Catalog. If the comparison you actually face is Polaris against
+Databricks' catalog, that's
+[Polaris vs Unity Catalog](/essays/polaris-vs-unity-catalog/).
 
 <figure style="margin:2rem auto;text-align:center;">
 <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="polaris-nessie-t polaris-nessie-d">
@@ -155,7 +157,7 @@ or branch-and-test against a copy of production catalog state?
 
 Do you want a neutral, spec-faithful catalog with broad engine support
 and conventional RBAC?
-   → Polaris. Managed: Snowflake Open Catalog.
+   → Polaris. Managed: Snowflake Horizon Catalog or Dremio Catalog.
 
 Not sure, and no multi-table transaction has ever hurt you?
    → Polaris. The branching model has real operational cost,

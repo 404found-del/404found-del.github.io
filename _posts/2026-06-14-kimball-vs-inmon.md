@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Kimball and Inmon differ on one decision: build dimensional marts bottom-up, or a normalized enterprise warehouse top-down. The trade-off, and the modern blend."
 date: 2026-06-14
-last_modified_at: 2026-08-29
+last_modified_at: 2026-11-29
 faq:
   - q: "What is the main difference between Kimball and Inmon?"
     a: "Direction. Inmon is top-down: build one normalized, integrated enterprise data warehouse first, then derive dimensional data marts from it. Kimball is bottom-up: build dimensional data marts for individual business processes directly, and integrate them through conformed dimensions. Inmon front-loads integration; Kimball front-loads delivery."
@@ -216,11 +216,11 @@ marts on top (Kimball's instinct for business-friendly consumption). The
 [medallion architecture](/essays/the-medallion-architecture-reconsidered/) and the
 modern [lakehouse](/essays/data-warehouse-vs-data-lake-vs-lakehouse/) are, in effect,
 this blend wearing new names, and [Data Vault](/essays/data-vault-vs-dimensional-modeling/)
-is a third method aimed squarely at that integration layer. (Inmon's side of the
-argument is worth reading on its own terms rather than through Kimball's summary
-of it — [the Corporate Information Factory, with a worked
+is a third method aimed squarely at that integration layer. (Each side is worth reading on its own terms rather than through the other's
+summary of it: [the Corporate Information Factory, with a worked
 example](/essays/the-inmon-methodology/), is what the top-down method actually
-builds.)
+builds, and [the bus architecture and its data marts](/essays/the-kimball-methodology/)
+is what the bottom-up one builds.)
 
 So the honest answer to "Kimball or Inmon?" in 2026 is usually *both, at different
 layers*: an integrated foundation for trust, dimensional marts for use. And when you

@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Engineering"
 description: "Copy-on-write rewrites whole files on update; merge-on-read annotates them and resolves at read time. The trade is write cost against read cost, with arithmetic."
 date: 2026-07-26 09:00:00 +0530
-last_modified_at: 2026-09-14
+last_modified_at: 2026-11-29
 faq:
+  - q: "Is there such a thing as copy-on-read or merge-on-write?"
+    a: "Not as table-format strategies. The two real options are copy-on-write, which pays at write time by rewriting whole data files, and merge-on-read, which pays at read time by merging delete files or deletion vectors into results. 'Copy-on-read' and 'merge-on-write' are crossed versions of those names; copy-on-read is used in some operating-system and storage contexts for something unrelated. If you see them in lakehouse documentation, the author almost certainly means one of the two real modes."
   - q: "Does pyiceberg support merge-on-read deletes?"
     a: "Not as of pyiceberg 0.12.0. Setting write.delete.mode to merge-on-read is accepted and stored, but the delete emits the warning 'Merge on read is not yet supported, falling back to copy-on-write' and rewrites whole data files instead of writing position delete files. Measured on a million-row table, the bytes written were identical whether merge-on-read or copy-on-write was requested. Merge-on-read on Iceberg currently requires the JVM engines, such as Spark with the Iceberg runtime."
   - q: "Do deletion vectors work in delta-rs (the Python deltalake package)?"
