@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Modeling"
 description: "A data model shapes data for one system; an ontology defines what concepts mean, independent of any system — and machines now read your schema."
 date: 2026-07-24 09:00:00 +0530
-last_modified_at: 2026-08-29
+last_modified_at: 2026-12-13
 faq:
   - q: "What is the difference between an ontology and a data model?"
     a: "A data model defines how data is structured for a particular system — tables, columns, keys, constraints, optimized for storing and querying. An ontology formally defines what concepts mean and how they relate, independent of any system that stores them. The data model answers 'how do I store and query this here'; the ontology answers 'what is a customer, in this business, everywhere.'"
@@ -149,7 +149,8 @@ references when a vendor's "semantic layer" blurs the two.
 ## What your semantic layer already is
 
 Here's the part most ontology writing misses, and most data teams need to hear:
-if you have a well-built [semantic layer](/essays/what-is-a-semantic-layer/),
+if you have a well-built [semantic layer](/essays/what-is-a-semantic-layer/)
+(the head-to-head is [semantic layer vs ontology](/essays/semantic-layer-vs-ontology/)),
 you already own a lightweight ontology. Defining *revenue* once, in one governed
 place, so every dashboard and notebook returns the same number, is an act of
 ontology in everything but formalism —

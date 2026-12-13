@@ -4,7 +4,7 @@ kicker: "Measured"
 topic: "Engineering"
 description: "Splitting the same rows across more files costs 2.6x the storage and 45x the query time. But under a hundred files it is free. Where the knee actually is."
 date: 2026-11-08 07:00:00 +0530
-last_modified_at: 2026-11-08
+last_modified_at: 2026-12-13
 faq:
   - q: "What is the small file problem?"
     a: "A table stored as many small files instead of fewer large ones becomes slower to query and larger on disk, even though the data is identical. Each file carries a footer and metadata that must be opened and parsed, compression works worse on smaller blocks, and the per-file fixed cost gets paid once per file regardless of how little data each one holds. Measured on 2 million rows, splitting the same data from 1 file into 5,000 cost 2.6 times the storage and made a column-pruned read 45 times slower."
@@ -217,3 +217,7 @@ scans, storage inflates meaningfully, and the knee sits in the hundreds of files
 rather than the tens. The absolute seconds are a property of a two-core machine
 and are worth nothing to you. [Rerun it](/benchmarks/) on your own data, which
 takes about a minute and will tell you something the generic advice cannot.
+
+Small files have a metadata twin: every small commit to an Iceberg table also adds
+metadata files. How much, and how a format that keeps metadata in a database
+avoids it, is measured in [DuckLake vs Iceberg](/essays/ducklake-vs-iceberg/).

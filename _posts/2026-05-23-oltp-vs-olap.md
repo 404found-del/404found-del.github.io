@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "OLTP handles many small transactions fast; OLAP scans huge volumes for analysis. Opposite optimizations, which is why analytics on production is a trap."
 date: 2026-05-23
-last_modified_at: 2026-07-26
+last_modified_at: 2026-12-13
 faq:
   - q: "What is the difference between OLTP and OLAP?"
     a: "OLTP (online transaction processing) runs the business: many small, concurrent reads and writes of individual records, on normalized schemas built for integrity. OLAP (online analytical processing) analyses the business: few large queries scanning millions of rows, on denormalized models built for reads. The two shapes conflict in one engine."
@@ -85,7 +85,9 @@ isn't a second copy of your database for no reason — it exists precisely *beca
 analytical workload needed its own home, with the opposite storage model, the
 opposite schema design, and its own compute that can't slow down your app. The
 [pipelines that keep it in sync](/essays/how-to-make-a-data-pipeline-idempotent/) are
-the bridge between the two worlds.
+the bridge between the two worlds. (The newest variation keeps the separation but
+moves the bridge inside the platform: a transactional Postgres attached to the
+lakehouse — see [lakebase vs lakehouse vs warehouse](/essays/lakebase-vs-lakehouse-vs-warehouse/).)
 
 ## The rule of thumb
 

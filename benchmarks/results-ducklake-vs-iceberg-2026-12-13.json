@@ -1,0 +1,328 @@
+{
+ "results": {
+  "A_bulk_load": {
+   "ducklake": {
+    "write_s": 1.135,
+    "data_files": 1,
+    "data_bytes": 25223815,
+    "meta_files": 2,
+    "meta_bytes": 27074,
+    "agg_s": 0.0209,
+    "point_s": 0.0145
+   },
+   "ducklake_default_codec": {
+    "write_s": 0.739,
+    "data_files": 1,
+    "data_bytes": 52977238,
+    "meta_files": 2,
+    "meta_bytes": 26881,
+    "agg_s": 0.0189,
+    "point_s": 0.0119
+   },
+   "iceberg": {
+    "write_s": 0.9,
+    "data_files": 1,
+    "data_bytes": 25171793,
+    "meta_files": 4,
+    "meta_bytes": 10162,
+    "agg_s": 0.0308,
+    "point_s": 0.0641
+   }
+  },
+  "B_small_commits": {
+   "ducklake_default": [
+    {
+     "commits": 1,
+     "commit_ms_median_recent": 38.9,
+     "data_files": 1,
+     "data_bytes": 17740,
+     "meta_files": 2,
+     "meta_bytes": 27079,
+     "agg_s": 0.0058,
+     "point_s": 0.007
+    },
+    {
+     "commits": 10,
+     "commit_ms_median_recent": 17.0,
+     "data_files": 10,
+     "data_bytes": 171723,
+     "meta_files": 2,
+     "meta_bytes": 50974,
+     "agg_s": 0.0062,
+     "point_s": 0.0065
+    },
+    {
+     "commits": 50,
+     "commit_ms_median_recent": 16.8,
+     "data_files": 50,
+     "data_bytes": 855808,
+     "meta_files": 2,
+     "meta_bytes": 158429,
+     "agg_s": 0.0084,
+     "point_s": 0.0074
+    },
+    {
+     "commits": 100,
+     "commit_ms_median_recent": 16.6,
+     "data_files": 100,
+     "data_bytes": 1709574,
+     "meta_files": 2,
+     "meta_bytes": 292691,
+     "agg_s": 0.0123,
+     "point_s": 0.0072
+    },
+    {
+     "commits": 250,
+     "commit_ms_median_recent": 17.3,
+     "data_files": 250,
+     "data_bytes": 4275333,
+     "meta_files": 2,
+     "meta_bytes": 696443,
+     "agg_s": 0.0268,
+     "point_s": 0.0102
+    },
+    {
+     "commits": 500,
+     "commit_ms_median_recent": 18.4,
+     "data_files": 500,
+     "data_bytes": 8547487,
+     "meta_files": 2,
+     "meta_bytes": 1369288,
+     "agg_s": 0.0354,
+     "point_s": 0.0077
+    }
+   ],
+   "ducklake_inline_1000": [
+    {
+     "commits": 1,
+     "commit_ms_median_recent": 114.1,
+     "data_files": 0,
+     "data_bytes": 0,
+     "meta_files": 2,
+     "meta_bytes": 131985,
+     "agg_s": 0.0055,
+     "point_s": 0.0071
+    },
+    {
+     "commits": 10,
+     "commit_ms_median_recent": 97.6,
+     "data_files": 0,
+     "data_bytes": 0,
+     "meta_files": 2,
+     "meta_bytes": 1108458,
+     "agg_s": 0.0068,
+     "point_s": 0.0097
+    },
+    {
+     "commits": 50,
+     "commit_ms_median_recent": 98.5,
+     "data_files": 0,
+     "data_bytes": 0,
+     "meta_files": 2,
+     "meta_bytes": 5489844,
+     "agg_s": 0.0116,
+     "point_s": 0.0216
+    },
+    {
+     "commits": 100,
+     "commit_ms_median_recent": 98.2,
+     "data_files": 0,
+     "data_bytes": 0,
+     "meta_files": 2,
+     "meta_bytes": 10966915,
+     "agg_s": 0.022,
+     "point_s": 0.0494
+    },
+    {
+     "commits": 250,
+     "commit_ms_median_recent": 117.6,
+     "data_files": 0,
+     "data_bytes": 0,
+     "meta_files": 2,
+     "meta_bytes": 16880326,
+     "agg_s": 0.0406,
+     "point_s": 0.086
+    },
+    {
+     "commits": 500,
+     "commit_ms_median_recent": 107.3,
+     "data_files": 0,
+     "data_bytes": 0,
+     "meta_files": 2,
+     "meta_bytes": 19367217,
+     "agg_s": 0.0903,
+     "point_s": 0.1881
+    }
+   ],
+   "iceberg": [
+    {
+     "commits": 1,
+     "commit_ms_median_recent": 215.6,
+     "data_files": 1,
+     "data_bytes": 26610,
+     "meta_files": 4,
+     "meta_bytes": 10145,
+     "agg_s": 0.0057,
+     "point_s": 0.0045
+    },
+    {
+     "commits": 10,
+     "commit_ms_median_recent": 34.6,
+     "data_files": 10,
+     "data_bytes": 263958,
+     "meta_files": 31,
+     "meta_bytes": 127698,
+     "agg_s": 0.0095,
+     "point_s": 0.0084
+    },
+    {
+     "commits": 50,
+     "commit_ms_median_recent": 60.5,
+     "data_files": 50,
+     "data_bytes": 1318065,
+     "meta_files": 151,
+     "meta_bytes": 1460866,
+     "agg_s": 0.0613,
+     "point_s": 0.0566
+    },
+    {
+     "commits": 100,
+     "commit_ms_median_recent": 106.5,
+     "data_files": 100,
+     "data_bytes": 2634806,
+     "meta_files": 301,
+     "meta_bytes": 4990488,
+     "agg_s": 0.0561,
+     "point_s": 0.0597
+    },
+    {
+     "commits": 250,
+     "commit_ms_median_recent": 200.7,
+     "data_files": 250,
+     "data_bytes": 6587176,
+     "meta_files": 751,
+     "meta_bytes": 26156381,
+     "agg_s": 0.1055,
+     "point_s": 0.0995
+    },
+    {
+     "commits": 500,
+     "commit_ms_median_recent": 370.8,
+     "data_files": 500,
+     "data_bytes": 13171584,
+     "meta_files": 1501,
+     "meta_bytes": 94688985,
+     "agg_s": 0.2012,
+     "point_s": 0.165
+    }
+   ],
+   "iceberg_tuned": [
+    {
+     "commits": 1,
+     "commit_ms_median_recent": 63.3,
+     "data_files": 1,
+     "data_bytes": 26610,
+     "meta_files": 4,
+     "meta_bytes": 10452,
+     "agg_s": 0.0052,
+     "point_s": 0.0045
+    },
+    {
+     "commits": 10,
+     "commit_ms_median_recent": 34.2,
+     "data_files": 10,
+     "data_bytes": 263958,
+     "meta_files": 31,
+     "meta_bytes": 130080,
+     "agg_s": 0.0085,
+     "point_s": 0.0079
+    },
+    {
+     "commits": 50,
+     "commit_ms_median_recent": 54.4,
+     "data_files": 50,
+     "data_bytes": 1318065,
+     "meta_files": 111,
+     "meta_bytes": 739010,
+     "agg_s": 0.0245,
+     "point_s": 0.0209
+    },
+    {
+     "commits": 100,
+     "commit_ms_median_recent": 94.9,
+     "data_files": 100,
+     "data_bytes": 2634806,
+     "meta_files": 212,
+     "meta_bytes": 1624441,
+     "agg_s": 0.0157,
+     "point_s": 0.0095
+    },
+    {
+     "commits": 250,
+     "commit_ms_median_recent": 170.1,
+     "data_files": 250,
+     "data_bytes": 6587176,
+     "meta_files": 513,
+     "meta_bytes": 4048071,
+     "agg_s": 0.0997,
+     "point_s": 0.0844
+    },
+    {
+     "commits": 500,
+     "commit_ms_median_recent": 365.1,
+     "data_files": 500,
+     "data_bytes": 13171584,
+     "meta_files": 1016,
+     "meta_bytes": 8575297,
+     "agg_s": 0.0725,
+     "point_s": 0.0429
+    }
+   ]
+  },
+  "C_delete_1pct": {
+   "ducklake": {
+    "delete_s": 0.058,
+    "rows_remaining": 1979878,
+    "data_files_before": 1,
+    "data_files_after": 2,
+    "data_bytes_before": 25223815,
+    "data_bytes_after": 25312403,
+    "bytes_written": 89450,
+    "agg_after_s": 0.0751
+   },
+   "iceberg": {
+    "delete_s": 2.005,
+    "rows_remaining": 1979878,
+    "data_files_before": 1,
+    "data_files_after": 2,
+    "data_bytes_before": 25171793,
+    "data_bytes_after": 50504078,
+    "bytes_written": 25347170,
+    "agg_after_s": 0.0409
+   }
+  }
+ },
+ "config": {
+  "generated": "2026-12-13",
+  "rows": 2000000,
+  "commits": 500,
+  "batch": 1000,
+  "duckdb": "1.5.5",
+  "ducklake_ext": "d8a1881e",
+  "iceberg_ext": "45163a28",
+  "pyiceberg": "0.12.0",
+  "pyarrow": "25.0.1",
+  "python": "3.10.12",
+  "caveats": [
+   "Writers differ: pyiceberg (Python) for Iceberg, DuckDB's ducklake extension for DuckLake. Commit latency compares implementations, not formats. File counts and bytes are closer to format properties.",
+   "pyiceberg does not merge manifests by default; the Java Iceberg implementation does. A Spark-written table would carry fewer manifests.",
+   "Reads use DuckDB for both formats, so read latency is one engine reading two layouts.",
+   "Local disk, warm page cache. On object storage every metadata file is a request, which widens any gap driven by metadata file counts.",
+   "No snapshot expiry or compaction was run on either side.",
+   "iceberg_tuned enables manifest merging and keeps only 10 previous metadata.json versions. Snapshot history still accumulates inside the current metadata.json, so its size and commit latency still grow until snapshots are expired.",
+   "DuckLake's shipped data-inlining limit is 10 rows, so 1,000-row commits write Parquet files by default. ducklake_inline_1000 raises the limit so every commit is stored in the catalog database; inlined data is meant to be flushed to Parquet periodically, which was not done here.",
+   "Experiment B is a single run per variant. Byte and file counts are deterministic; latencies are one run, and iceberg vs iceberg_tuned commit latency (370.8 vs 365.1 ms at 500 commits) is the only replication."
+  ],
+  "ducklake_format_version": "1.0"
+ }
+}

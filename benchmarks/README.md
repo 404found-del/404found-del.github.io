@@ -119,3 +119,66 @@ advertises a property it is not honouring.
 - **Versions date fast.** Both projects are moving quickly and may well ship
   merge-on-read soon. The script prints what *your* versions do, which is the
   only answer that matters.
+
+## small-files-benchmark.py
+
+The small file problem: the same 2,000,000 rows written as 1, 10, 100, 1,000 and
+5,000 Parquet files, then read in full, column-pruned, and through DuckDB.
+
+Essay: <https://dataarchitect.studio/essays/small-file-problem-measured/>
+Raw results: [`results-small-files-2026-11-08.json`](results-small-files-2026-11-08.json)
+
+```bash
+pip install pyarrow duckdb
+python3 small-files-benchmark.py
+```
+
+### What it found
+
+From 1 file to 5,000: storage 2.6× larger for identical rows, full scan 8.8×
+slower, a 2-of-11-column read 45.3× slower. At 10 files there was no penalty at
+all. A first-run result showing column pruning going negative did not replicate
+in three further runs and was discarded before publication.
+
+## ducklake-vs-iceberg-benchmark.py
+
+DuckLake 1.0 against Apache Iceberg: a 2,000,000-row bulk load, 500 commits of
+1,000 rows, and a 1% delete. Same data, same read engine (DuckDB) for both.
+
+Essay: <https://dataarchitect.studio/essays/ducklake-vs-iceberg/>
+Raw results: [`results-ducklake-vs-iceberg-2026-12-13.json`](results-ducklake-vs-iceberg-2026-12-13.json)
+
+```bash
+pip install duckdb "pyiceberg[sql-sqlite,pyarrow]" numpy
+python3 ducklake-vs-iceberg-benchmark.py              # all three experiments
+python3 ducklake-vs-iceberg-benchmark.py --exp B --only iceberg_tuned
+```
+
+The script needs DuckDB's `ducklake`, `iceberg` and `avro` extensions. It loads
+them normally if your machine can reach extensions.duckdb.org; the reference run
+loaded them from locally installed packages with signature verification left on.
+
+### What it found
+
+After 500 commits of 1,000 rows: Iceberg (pyiceberg defaults) 2,001 files on disk,
+1,501 of them metadata, 94.69 MB of metadata for 13.17 MB of data, median commit
+time rising from 34.6 ms to 370.8 ms. DuckLake: 502 files, two of them metadata
+(the catalog database and its WAL), commit time flat at 17–18 ms. Bulk-load
+Parquet was the same size on both once the codec was matched. A 1% delete: DuckLake
+wrote 89 KB; pyiceberg rewrote 25.3 MB.
+
+### Known limitations, stated up front
+
+- **Writers differ.** pyiceberg (Python) for Iceberg, DuckDB's C++ extension for
+  DuckLake. Commit latency compares implementations, not just formats.
+- **pyiceberg does not merge manifests by default**; the Java implementation
+  does. The `iceberg_tuned` variant turns merging on and keeps only ten previous
+  metadata.json versions, to show what an operator would actually run.
+- **Codec matched to zstd.** DuckDB's default is snappy, which made the same
+  bulk load 2.1× larger. The essay reports the matched comparison and names
+  the default separately.
+- **Local disk.** On object storage every metadata file is a request, which
+  widens gaps driven by metadata file counts.
+- **Small-commit latencies are one run per variant.** File and byte counts are
+  deterministic; `iceberg` vs `iceberg_tuned` commit latency is the only
+  replication.

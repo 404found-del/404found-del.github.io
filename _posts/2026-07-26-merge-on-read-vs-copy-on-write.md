@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Engineering"
 description: "Copy-on-write rewrites whole files on update; merge-on-read annotates them and resolves at read time. The trade is write cost against read cost, with arithmetic."
 date: 2026-07-26 09:00:00 +0530
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-13
 faq:
   - q: "Is there such a thing as copy-on-read or merge-on-write?"
     a: "Not as table-format strategies. The two real options are copy-on-write, which pays at write time by rewriting whole data files, and merge-on-read, which pays at read time by merging delete files or deletion vectors into results. 'Copy-on-read' and 'merge-on-write' are crossed versions of those names; copy-on-read is used in some operating-system and storage contexts for something unrelated. If you see them in lakehouse documentation, the author almost certainly means one of the two real modes."
@@ -303,3 +303,8 @@ which is the same category of mistake as
 
 Pick the side your update pattern puts you on. Then pay the bill on a schedule
 you chose, rather than one your CDC stream chose for you.
+
+*Update, December 2026:* a separate benchmark deleting 1% of a 2-million-row table
+found DuckLake writing an 89 KB delete file where pyiceberg 0.12 still rewrote the
+whole 25 MB data file — see
+[DuckLake vs Iceberg, measured](/essays/ducklake-vs-iceberg/).

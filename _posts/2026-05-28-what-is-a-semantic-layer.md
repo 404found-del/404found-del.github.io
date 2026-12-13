@@ -4,7 +4,7 @@ kicker: "Essay"
 topic: "Architecture"
 description: "A semantic layer is the single governed place where business metrics are defined once, independent of any dashboard. What it is, and what it actually fixes."
 date: 2026-05-28
-last_modified_at: 2026-07-26
+last_modified_at: 2026-12-13
 faq:
   - q: "Is a semantic layer the same as a data catalog?"
     a: "No. A catalog is an inventory — it documents what data exists, where it lives, and who owns it. A semantic layer defines what metrics mean and computes them consistently at query time. The catalog describes your data; the semantic layer enforces its definitions."
@@ -102,7 +102,8 @@ possible.
 
 *(A semantic layer is, in effect, a lightweight
 [ontology](/essays/ontology-vs-data-model/) — the same act of declaring meaning
-once, with less formalism and far less ceremony. It also pays off the moment
+once, with less formalism and far less ceremony. Where the two stop overlapping is
+its own question: [semantic layer vs ontology](/essays/semantic-layer-vs-ontology/). It also pays off the moment
 those definitions leave the warehouse: a
 [reverse ETL](/essays/what-is-reverse-etl/) sync should ship the governed
 metric, not a copy-pasted variant of it.)*
