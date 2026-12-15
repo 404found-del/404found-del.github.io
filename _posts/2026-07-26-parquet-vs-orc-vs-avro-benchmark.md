@@ -5,6 +5,11 @@ topic: "Engineering"
 description: "Benchmarked on 3 million rows: Parquet was 23-26% smaller than ORC at matched codecs, contradicting the usual claim. Script published, rerun it yourself."
 date: 2026-07-26 14:00:00 +0530
 last_modified_at: 2026-08-08
+benchmark:
+  script: "file-format-benchmark.py"
+  results: "results-2026-07-26.json"
+  setup: "pyarrow 25.0.0 · 3,000,000 rows × 11 columns"
+  run: "July 26, 2026"
 faq:
   - q: "Is Parquet or ORC better for compression?"
     a: "On the dataset measured here, Parquet was smaller at every matched compression codec: 26% smaller than ORC with Snappy, and 23% smaller with DEFLATE. That contradicts the widely repeated claim that ORC compresses better. The honest conclusion isn't that ORC is worse everywhere, but that 'ORC compresses better' is not a default you can assume, and is worth measuring on your own data before it drives a decision."
@@ -122,7 +127,7 @@ never change: it writes **3.5× slower than Parquet/zstd** and still produces a
   <rect x="158" y="311" width="61" height="15" rx="2" fill="#c8472b"/>
   <text x="227" y="323" font-size="10" fill="#a4391f" font-weight="700">0.054 — 9.2× faster than CSV</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Measured, not asserted. Absolute times are specific to a slow two-core box; the ratios are the finding.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Measured, not asserted. Absolute times are specific to a slow two-core box; the ratios are the finding.</figcaption>
 </figure>
 
 ## Column pruning is where the money is

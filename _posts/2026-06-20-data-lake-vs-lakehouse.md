@@ -63,7 +63,7 @@ lake never had.
 <svg class="dia-mob" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="dlvl-mt dlvl-md">
   <title id="dlvl-mt">Data lake versus lakehouse</title>
   <desc id="dlvl-md">The same object-storage files shown twice, one above the other: first as a bare lake of files with no transactions, schema or guarantees, and below with an open table format layered on top that turns the same pile of cheap files into reliable, versioned, transactional tables.</desc>
-  <text x="200" y="24" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">DATA LAKE</text>
+  <text x="200" y="24" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">DATA LAKE</text>
   <rect x="20" y="36" width="360" height="184" rx="8" fill="#fdfcf9" stroke="#cabfac"/>
   <g fill="#e7e1d4" stroke="#cabfac">
     <rect x="60" y="70" width="56" height="30" rx="3"/>
@@ -80,7 +80,7 @@ lake never had.
   <text x="200" y="244" text-anchor="middle" font-size="10" fill="#56514a">just files — no transactions,</text>
   <text x="200" y="260" text-anchor="middle" font-size="10" fill="#56514a">no schema, no guarantees</text>
   <text x="200" y="298" text-anchor="middle" font-size="22" fill="#cabfac">↓</text>
-  <text x="200" y="336" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">LAKEHOUSE</text>
+  <text x="200" y="336" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">LAKEHOUSE</text>
   <rect x="20" y="348" width="360" height="196" rx="8" fill="#fdfcf9" stroke="#cabfac"/>
   <rect x="44" y="366" width="312" height="30" rx="4" fill="#c8472b" opacity="0.14" stroke="#c8472b" stroke-dasharray="3 3"/>
   <text x="200" y="385" text-anchor="middle" font-size="10" fill="#a4391f">table format: ACID · schema · time travel</text>
@@ -106,8 +106,8 @@ lake never had.
 <svg class="dia-desk" viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="data-lake-vs-lakehouse-t data-lake-vs-lakehouse-d">
   <title id="data-lake-vs-lakehouse-t">Data lake versus lakehouse</title>
   <desc id="data-lake-vs-lakehouse-d">The same object-storage files shown twice: as a bare lake of files, and with an open table format layered on top that turns the pile into reliable, versioned, transactional tables.</desc>
-  <text x="180" y="34" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">DATA LAKE</text>
-  <text x="565" y="34" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">LAKEHOUSE</text>
+  <text x="180" y="34" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">DATA LAKE</text>
+  <text x="565" y="34" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">LAKEHOUSE</text>
   <!-- LAKE panel -->
   <rect x="40" y="52" width="280" height="234" rx="8" fill="#fdfcf9" stroke="#cabfac"/>
   <g fill="#e7e1d4" stroke="#cabfac">
@@ -148,7 +148,7 @@ lake never had.
   <text x="570" y="262" text-anchor="middle" font-size="10" fill="#56514a">same cheap files +</text>
   <text x="570" y="277" text-anchor="middle" font-size="10" fill="#56514a">a metadata layer that makes them tables</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#8b857a;margin-top:0.5rem;">A lakehouse is the same lake storage with an open table format layered on top — turning a pile of files into reliable, versioned tables.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#6b655b;margin-top:0.5rem;">A lakehouse is the same lake storage with an open table format layered on top — turning a pile of files into reliable, versioned tables.</figcaption>
 </figure>
 
 Concretely, the table format gives you **ACID transactions** (writes are all-or-nothing,

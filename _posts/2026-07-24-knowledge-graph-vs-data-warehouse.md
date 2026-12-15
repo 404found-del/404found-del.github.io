@@ -86,7 +86,7 @@ serving dashboards, or a warehouse full of self-joins nobody can maintain.
   <rect x="70" y="126" width="260" height="14" rx="3" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.2"/>
   <rect x="70" y="144" width="260" height="14" rx="3" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.2"/>
   <text x="200" y="186" font-size="11" fill="#56514a" text-anchor="middle">millions of rows ↓ one number</text>
-  <text x="200" y="206" font-size="11" fill="#8b857a" text-anchor="middle">SUM(amount) GROUP BY region, quarter</text>
+  <text x="200" y="206" font-size="11" fill="#6b655b" text-anchor="middle">SUM(amount) GROUP BY region, quarter</text>
   <text x="600" y="30" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">Knowledge graph — traversal</text>
   <circle cx="600" cy="70" r="16" fill="#c8472b"/>
   <text x="600" y="74" font-size="11" fill="#f6f3ec" text-anchor="middle">you</text>
@@ -102,11 +102,11 @@ serving dashboards, or a warehouse full of self-joins nobody can maintain.
   <line x1="520" y1="134" x2="570" y2="164" stroke="#ddd6c8" stroke-width="1.5"/>
   <line x1="680" y1="134" x2="660" y2="164" stroke="#ddd6c8" stroke-width="1.5"/>
   <line x1="680" y1="134" x2="730" y2="164" stroke="#ddd6c8" stroke-width="1.5"/>
-  <text x="600" y="206" font-size="11" fill="#8b857a" text-anchor="middle">follow edges → exposure three hops out</text>
-  <text x="400" y="262" font-size="12" fill="#8b857a" text-anchor="middle">choose by the shape of your hardest question, not by which technology is fashionable</text>
-  <text x="400" y="288" font-size="12" fill="#8b857a" text-anchor="middle">"how much, by what" → warehouse ·  "what connects to what" → graph</text>
+  <text x="600" y="206" font-size="11" fill="#6b655b" text-anchor="middle">follow edges → exposure three hops out</text>
+  <text x="400" y="262" font-size="12" fill="#6b655b" text-anchor="middle">choose by the shape of your hardest question, not by which technology is fashionable</text>
+  <text x="400" y="288" font-size="12" fill="#6b655b" text-anchor="middle">"how much, by what" → warehouse ·  "what connects to what" → graph</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Two engines, two query shapes: collapsing rows into a number, or walking edges into context.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Two engines, two query shapes: collapsing rows into a number, or walking edges into context.</figcaption>
 </figure>
 
 ## Where the graph genuinely wins

@@ -1,18 +1,52 @@
-{% assign shown = 0 %}
+{%- comment -%}
+  "Keep reading", most relevant first:
+    1. essays listed in the page's own `related:` front matter (slugs)
+    2. essays this page links to in its body
+    3. essays that link to this page
+    4. the newest essays in the same topic
+    5. the newest essays overall
+  Three cards, no duplicates.
+{%- endcomment -%}
+{%- assign body = include.body | default: content -%}
+{%- assign picked = "" -%}
+{%- assign shown = 0 -%}
+{%- capture cards -%}
+  {%- for slug in page.related -%}{%- if shown < 3 -%}
+    {%- assign want = "/essays/" | append: slug | append: "/" -%}
+    {%- for p in site.posts -%}{%- if p.url == want and p.url != page.url -%}
+      {%- unless picked contains p.url -%}
+      <a class="related__card" href="{{ p.url | relative_url }}"><span class="related__kicker">{{ p.kicker }}</span><span class="related__title">{{ p.title }}</span></a>
+      {%- assign picked = picked | append: p.url | append: "|" -%}{%- assign shown = shown | plus: 1 -%}
+      {%- endunless -%}
+    {%- endif -%}{%- endfor -%}
+  {%- endif -%}{%- endfor -%}
+  {%- for p in site.posts -%}{%- if shown < 3 and p.url != page.url -%}
+    {%- assign href = 'href="' | append: p.url | append: '"' -%}
+    {%- if body contains href -%}{%- unless picked contains p.url -%}
+      <a class="related__card" href="{{ p.url | relative_url }}"><span class="related__kicker">{{ p.kicker }}</span><span class="related__title">{{ p.title }}</span></a>
+      {%- assign picked = picked | append: p.url | append: "|" -%}{%- assign shown = shown | plus: 1 -%}
+    {%- endunless -%}{%- endif -%}
+  {%- endif -%}{%- endfor -%}
+  {%- for p in site.posts -%}{%- if shown < 3 and p.url != page.url -%}
+    {%- if p.content contains page.url -%}{%- unless picked contains p.url -%}
+      <a class="related__card" href="{{ p.url | relative_url }}"><span class="related__kicker">{{ p.kicker }}</span><span class="related__title">{{ p.title }}</span></a>
+      {%- assign picked = picked | append: p.url | append: "|" -%}{%- assign shown = shown | plus: 1 -%}
+    {%- endunless -%}{%- endif -%}
+  {%- endif -%}{%- endfor -%}
+  {%- for p in site.posts -%}{%- if shown < 3 and p.url != page.url and p.topic == page.topic -%}
+    {%- unless picked contains p.url -%}
+      <a class="related__card" href="{{ p.url | relative_url }}"><span class="related__kicker">{{ p.kicker }}</span><span class="related__title">{{ p.title }}</span></a>
+      {%- assign picked = picked | append: p.url | append: "|" -%}{%- assign shown = shown | plus: 1 -%}
+    {%- endunless -%}
+  {%- endif -%}{%- endfor -%}
+  {%- for p in site.posts -%}{%- if shown < 3 and p.url != page.url -%}
+    {%- unless picked contains p.url -%}
+      <a class="related__card" href="{{ p.url | relative_url }}"><span class="related__kicker">{{ p.kicker }}</span><span class="related__title">{{ p.title }}</span></a>
+      {%- assign picked = picked | append: p.url | append: "|" -%}{%- assign shown = shown | plus: 1 -%}
+    {%- endunless -%}
+  {%- endif -%}{%- endfor -%}
+{%- endcapture -%}
 <aside class="related">
   <p class="related__label">Keep reading</p>
-  <div class="related__grid">
-    {% for p in site.posts %}{% if p.url != page.url and p.topic == page.topic and shown < 3 %}
-    <a class="related__card" href="{{ p.url | relative_url }}">
-      <span class="related__kicker">{{ p.kicker }}</span>
-      <span class="related__title">{{ p.title }}</span>
-    </a>{% assign shown = shown | plus: 1 %}
-    {% endif %}{% endfor %}
-    {% for p in site.posts %}{% if p.url != page.url and p.topic != page.topic and shown < 3 %}
-    <a class="related__card" href="{{ p.url | relative_url }}">
-      <span class="related__kicker">{{ p.kicker }}</span>
-      <span class="related__title">{{ p.title }}</span>
-    </a>{% assign shown = shown | plus: 1 %}
-    {% endif %}{% endfor %}
-  </div>
+  <div class="related__grid">{{ cards }}</div>
 </aside>

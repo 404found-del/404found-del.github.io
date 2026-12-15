@@ -74,8 +74,8 @@ needs one table language to interoperate, it picked Iceberg.
   <text x="400" y="62" font-size="13" fill="#f6f3ec" text-anchor="middle">today and in 3 years?</text>
   <line x1="320" y1="74" x2="185" y2="130" stroke="#cabfac" stroke-width="2"/>
   <line x1="480" y1="74" x2="615" y2="130" stroke="#cabfac" stroke-width="2"/>
-  <text x="205" y="115" font-size="11" fill="#8b857a">mostly Databricks / Fabric</text>
-  <text x="480" y="115" font-size="11" fill="#8b857a">mixed / multi-engine / unsure</text>
+  <text x="205" y="115" font-size="11" fill="#6b655b">mostly Databricks / Fabric</text>
+  <text x="480" y="115" font-size="11" fill="#6b655b">mixed / multi-engine / unsure</text>
   <rect x="60" y="130" width="250" height="64" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="185" y="157" font-size="14" fill="#1c1a17" text-anchor="middle" font-weight="700">Delta Lake</text>
   <text x="185" y="178" font-size="11" fill="#56514a" text-anchor="middle">+ UniForm for outside readers</text>
@@ -88,7 +88,7 @@ needs one table language to interoperate, it picked Iceberg.
   <text x="400" y="272" font-size="12" fill="#1c1a17" text-anchor="middle">either way: choose the CATALOG deliberately —</text>
   <text x="400" y="290" font-size="12" fill="#1c1a17" text-anchor="middle">that's where lock-in lives now</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The 2026 decision tree is short — and its last box matters more than its first.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The 2026 decision tree is short — and its last box matters more than its first.</figcaption>
 </figure>
 
 ## Day-to-day, they feel the same

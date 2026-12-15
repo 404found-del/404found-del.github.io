@@ -4,13 +4,60 @@
    Paper + ink + a single vermilion accent. Blueprint hairlines.
    ========================================================================== */
 
+/* ---- Fonts (self-hosted, OFL; licences in /assets/fonts/) ----------------
+   font-display: optional means a font that is not ready almost immediately is
+   simply not used for that page view: no swap, so no layout shift. The two
+   body/display faces are preloaded in head.html so they are normally ready. */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: optional;
+  src: url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations'), url('../fonts/fraunces-latin-opsz-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: optional;
+  src: url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations'), url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: optional;
+  src: url('../fonts/fraunces-latin-ext-opsz-normal.woff2') format('woff2-variations'), url('../fonts/fraunces-latin-ext-opsz-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: optional;
+  src: url('../fonts/newsreader-latin-ext-opsz-normal.woff2') format('woff2-variations'), url('../fonts/newsreader-latin-ext-opsz-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: optional;
+  src: url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations'), url('../fonts/fraunces-latin-opsz-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: optional;
+  src: url('../fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations'), url('../fonts/newsreader-latin-opsz-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: optional;
+  src: url('../fonts/fraunces-latin-ext-opsz-italic.woff2') format('woff2-variations'), url('../fonts/fraunces-latin-ext-opsz-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: optional;
+  src: url('../fonts/newsreader-latin-ext-opsz-italic.woff2') format('woff2-variations'), url('../fonts/newsreader-latin-ext-opsz-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'), url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2'), url('../fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'), url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2'), url('../fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'), url('../fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: optional;
+  src: url('../fonts/ibm-plex-mono-latin-ext-600-normal.woff2') format('woff2'), url('../fonts/ibm-plex-mono-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 /* ---- Tokens -------------------------------------------------------------- */
 :root {
   --paper:      #f6f3ec;
   --paper-deep: #efe9dd;
   --ink:        #1c1a17;
   --ink-soft:   #56514a;
-  --ink-faint:  #8b857a;
+  --ink-faint:  #6b655b;   /* was #8b857a (3.3:1); now 5.2:1 on paper, AA for small text */
   --accent:     #c8472b;
   --accent-deep:#a4391f;
   --line:       #ddd6c8;
@@ -148,7 +195,7 @@ a {
   font-size: 0.74rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   margin: 0 0 1.4rem;
   display: flex;
   align-items: center;
@@ -195,7 +242,7 @@ a {
   justify-content: space-between;
   align-items: baseline;
 }
-.section-label .count { color: var(--accent); }
+.section-label .count { color: var(--accent-deep); }
 
 /* ---- Essay index --------------------------------------------------------- */
 .essays { padding-bottom: clamp(3rem, 8vw, 6rem); }
@@ -218,14 +265,14 @@ a {
 }
 /* Most-read block: curated, sits above the recency list */
 .essays--featured { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
-.essays--featured .essay-row__no { color: var(--accent); font-size: 0.9rem; }
+.essays--featured .essay-row__no { color: var(--accent-deep); font-size: 0.9rem; }
 .essay-row__body { min-width: 0; }
 .essay-row__kicker {
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   margin: 0 0 0.5rem;
 }
 .essay-row__title {
@@ -268,7 +315,7 @@ a {
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   margin: 0 0 1.3rem;
   display: flex;
   align-items: center;
@@ -299,7 +346,7 @@ a {
   padding-top: 1.2rem;
   border-top: 1px solid var(--line);
 }
-.article__meta .dot { color: var(--accent); }
+.article__meta .dot { color: var(--accent-deep); }
 .article__updated { color: var(--accent-deep); font-weight: 600; }
 
 /* prose */
@@ -511,14 +558,24 @@ a {
   .masthead__inner {
     flex-wrap: wrap;
     row-gap: 0;
-    padding-block: 0.75rem;
+    padding-block: 0.6rem 0;
   }
+  /* One scrollable row instead of two wrapped rows: saves ~50px above the fold.
+     The fade on the right edge says "there is more". */
   .nav {
-    flex-wrap: wrap;
-    width: 100%;
+    flex-wrap: nowrap;
+    width: calc(100% + var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
     gap: 0 1.1rem;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+            mask-image: linear-gradient(to right, #000 85%, transparent);
   }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
   .nav a {
     display: inline-flex;
     align-items: center;
@@ -609,7 +666,7 @@ a {
 .related__card:hover { border-color: var(--accent); }
 .related__kicker {
   font-family: var(--mono); font-size: 0.62rem;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep);
 }
 .related__title {
   font-family: var(--serif-display); font-weight: 440;
@@ -628,7 +685,7 @@ a {
 .subscribe__label {
   font-family: var(--mono); font-size: 0.7rem;
   letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--accent); margin: 0 0 0.5rem;
+  color: var(--accent-deep); margin: 0 0 0.5rem;
 }
 .subscribe__pitch { margin: 0 0 1rem; color: var(--ink-soft); font-size: 1rem; }
 .subscribe__form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -672,7 +729,7 @@ a {
 }
 .faq__item summary::after {
   content: "+"; position: absolute; right: 0.2rem; top: 0;
-  color: var(--accent); font-family: var(--mono);
+  color: var(--accent-deep); font-family: var(--mono);
 }
 .faq__item[open] summary::after { content: "–"; }
 .faq__item p { color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6; margin: 0.7rem 0 0.2rem; }
@@ -712,7 +769,7 @@ a {
   font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
   margin-bottom: 0.4rem;
 }
 .search__hit-title {
@@ -738,3 +795,156 @@ a {
 .prose .search__hit-title { color: var(--ink); }
 .prose .search__hit:hover .search__hit-title { color: var(--accent-deep); }
 .prose .search__input:focus { outline: 2px solid var(--accent); }
+
+
+/* ==========================================================================
+   December 2026 design pass: hero proof line, topic index, method box,
+   table of contents, mobile density, code scroll affordance.
+   ========================================================================== */
+
+/* hero: what makes the site different, stated */
+.hero__proof {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.hero__proof li::before { content: "— "; color: var(--accent); }
+.hero__proof a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+/* homepage: every essay, grouped by topic, compact */
+.section-label a.count { color: var(--accent-deep); text-decoration: none; }
+.topic-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 2rem 3rem;
+  margin: 0 0 3rem;
+}
+.topic-index__title {
+  font-family: var(--serif-display);
+  font-weight: 440;
+  font-size: 1.25rem;
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.topic-index__title a { color: var(--ink); }
+.topic-index__count { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-faint); }
+.topic-index__list { list-style: none; margin: 0; padding: 0; }
+.topic-index__list li { padding: 0.32rem 0; line-height: 1.35; font-size: 0.98rem; }
+.topic-index__list a { color: var(--ink-soft); }
+.topic-index__list a:hover { color: var(--accent-deep); }
+
+/* measured essays: the evidence, up front */
+.method {
+  max-width: var(--measure);
+  margin: 0 auto 2rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--paper-deep);
+  border-radius: 4px;
+}
+.method__label {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin: 0 0 0.35rem;
+}
+.method__body { margin: 0; font-size: 0.98rem; line-height: 1.55; color: var(--ink-soft); }
+.method__body a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.method__setup { display: block; margin-top: 0.3rem; font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+
+/* table of contents */
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; margin: 0; }
+.toc a {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  padding: 0.38rem 0 0.38rem 2rem;
+  position: relative;
+  text-decoration: none;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.5rem;
+  font-family: var(--mono); font-size: 0.68rem; color: var(--ink-faint);
+}
+.toc a:hover { color: var(--accent-deep); }
+.toc__label, .toc--inline summary {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.toc--rail { display: none; }
+.toc--inline {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  margin: 0 0 2rem;
+  background: var(--paper);
+}
+.toc--inline summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.toc--inline[open] summary { margin-bottom: 0.4rem; }
+.toc--inline .toc__label { display: none; }
+.prose .toc a { text-decoration: none; color: var(--ink-soft); }
+
+@media (min-width: 1180px) {
+  .article__layout.has-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--measure) minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .article__layout.has-toc > .prose { grid-column: 2; max-width: none; margin: 0; }
+  .toc--rail {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 14rem;
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  .toc--rail .toc__label { margin: 0 0 0.6rem; }
+  .toc--inline { display: none; }
+}
+
+/* in-page anchors land below the sticky masthead */
+.prose h2[id], .faq__title[id] { scroll-margin-top: 5rem; }
+
+/* code blocks: make sideways scrolling visible */
+.prose pre { scrollbar-width: thin; scrollbar-color: #6b655b #201d19; }
+.prose pre::-webkit-scrollbar { height: 6px; }
+.prose pre::-webkit-scrollbar-thumb { background: #6b655b; border-radius: 3px; }
+
+@media (max-width: 640px) {
+  /* keep the date line to one row on phones */
+  .article__meta { gap: 0.2rem 0.6rem; font-size: 0.7rem; letter-spacing: 0.01em; }
+  /* breadcrumb: drop the repeated page title, the H1 says it */
+  .breadcrumbs .crumb-last { display: none; }
+  .breadcrumbs { margin-bottom: 0.6rem !important; }
+  .hero__proof { font-size: 0.7rem; }
+  .method { margin-bottom: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  /* less air above the title on phones, so the answer starts on screen one */
+  .article { padding-top: 1.25rem; }
+  .article__head { margin-bottom: 1.75rem; }
+}

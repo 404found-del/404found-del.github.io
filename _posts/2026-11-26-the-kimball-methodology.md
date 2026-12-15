@@ -52,7 +52,7 @@ example. Its counterpart is [the Inmon methodology](/essays/the-inmon-methodolog
   <line x1="326" y1="56" x2="240" y2="86" stroke="#cabfac" stroke-width="2"/>
   <rect x="60" y="86" width="280" height="60" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="200" y="110" font-size="12" fill="#1c1a17" text-anchor="middle">staging: clean + conform</text>
-  <text x="200" y="130" font-size="10" fill="#8b857a" text-anchor="middle">back room, never queried</text>
+  <text x="200" y="130" font-size="10" fill="#6b655b" text-anchor="middle">back room, never queried</text>
   <line x1="120" y1="146" x2="74" y2="186" stroke="#cabfac" stroke-width="2"/>
   <line x1="200" y1="146" x2="200" y2="186" stroke="#cabfac" stroke-width="2"/>
   <line x1="280" y1="146" x2="326" y2="186" stroke="#cabfac" stroke-width="2"/>
@@ -73,8 +73,8 @@ example. Its counterpart is [the Inmon methodology](/essays/the-inmon-methodolog
   <text x="200" y="330" font-size="11" fill="#f6f3ec" text-anchor="middle">date · customer</text>
   <text x="200" y="350" font-size="11" fill="#f6f3ec" text-anchor="middle">product · store</text>
   <text x="200" y="368" font-size="10" fill="#8b857a" text-anchor="middle">defined once, shared by every star</text>
-  <text x="200" y="420" font-size="10" fill="#8b857a" text-anchor="middle">no separate enterprise warehouse:</text>
-  <text x="200" y="438" font-size="10" fill="#8b857a" text-anchor="middle">the warehouse IS the stars on the bus</text>
+  <text x="200" y="420" font-size="10" fill="#6b655b" text-anchor="middle">no separate enterprise warehouse:</text>
+  <text x="200" y="438" font-size="10" fill="#6b655b" text-anchor="middle">the warehouse IS the stars on the bus</text>
   <text x="200" y="476" font-size="10" fill="#a4391f" text-anchor="middle">★ = one business process, one grain</text>
   <text x="200" y="494" font-size="10" fill="#a4391f" text-anchor="middle">each delivered before the next is built</text>
 </svg>
@@ -93,7 +93,7 @@ example. Its counterpart is [the Inmon methodology](/essays/the-inmon-methodolog
   <rect x="220" y="90" width="150" height="72" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="295" y="116" font-size="12" fill="#1c1a17" text-anchor="middle">staging</text>
   <text x="295" y="134" font-size="11" fill="#1c1a17" text-anchor="middle">clean + conform</text>
-  <text x="295" y="152" font-size="10" fill="#8b857a" text-anchor="middle">back room, not queried</text>
+  <text x="295" y="152" font-size="10" fill="#6b655b" text-anchor="middle">back room, not queried</text>
   <line x1="370" y1="110" x2="420" y2="62" stroke="#cabfac" stroke-width="2"/>
   <line x1="370" y1="126" x2="420" y2="126" stroke="#cabfac" stroke-width="2"/>
   <line x1="370" y1="142" x2="420" y2="190" stroke="#cabfac" stroke-width="2"/>
@@ -116,10 +116,10 @@ example. Its counterpart is [the Inmon methodology](/essays/the-inmon-methodolog
   <text x="700" y="136" font-size="11" fill="#f6f3ec" text-anchor="middle">dim_customer</text>
   <text x="700" y="158" font-size="11" fill="#f6f3ec" text-anchor="middle">dim_product</text>
   <text x="700" y="180" font-size="11" fill="#f6f3ec" text-anchor="middle">dim_store</text>
-  <text x="400" y="266" font-size="12" fill="#8b857a" text-anchor="middle">one business process at a time, each shipped before the next; the shared dimensions make them one warehouse</text>
-  <text x="400" y="290" font-size="12" fill="#8b857a" text-anchor="middle">no separate enterprise layer: the warehouse IS the set of stars on the bus</text>
+  <text x="400" y="266" font-size="12" fill="#6b655b" text-anchor="middle">one business process at a time, each shipped before the next; the shared dimensions make them one warehouse</text>
+  <text x="400" y="290" font-size="12" fill="#6b655b" text-anchor="middle">no separate enterprise layer: the warehouse IS the set of stars on the bus</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The bus architecture: process stars built one at a time, integrated by dimensions they all share.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The bus architecture: process stars built one at a time, integrated by dimensions they all share.</figcaption>
 </figure>
 
 Three things define it. **The back room** — staging, where source data is

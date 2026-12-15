@@ -107,9 +107,9 @@ production without an owner and description, ideally enforced the same way
   <rect x="644" y="60" width="136" height="70" rx="6" fill="#1c1a17"/>
   <text x="712" y="90" font-size="12" fill="#f6f3ec" text-anchor="middle" font-weight="700">5 keep alive</text>
   <text x="712" y="110" font-size="10" fill="#f6f3ec" text-anchor="middle">curator + change hooks</text>
-  <text x="400" y="200" font-size="12" fill="#8b857a" text-anchor="middle">the order is the method: humans and trust first, tooling second — reverse it and you build the empty shelf</text>
+  <text x="400" y="200" font-size="12" fill="#6b655b" text-anchor="middle">the order is the method: humans and trust first, tooling second — reverse it and you build the empty shelf</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The order is the method: find the tables people actually use, assign trust, and only then buy tooling.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The order is the method: find the tables people actually use, assign trust, and only then buy tooling.</figcaption>
 </figure>
 
 ## The honest summary

@@ -164,39 +164,39 @@ answers.
   <text x="20" y="22" font-size="12" fill="#1c1a17" font-weight="700">Wrong: join fact to fact</text>
   <rect x="20" y="38" width="150" height="46" rx="3" fill="none" stroke="#cabfac" stroke-width="1.5"/>
   <text x="95" y="58" font-size="11" fill="#1c1a17" text-anchor="middle">fact_sales</text>
-  <text x="95" y="74" font-size="10" fill="#8b857a" text-anchor="middle">8 order rows</text>
+  <text x="95" y="74" font-size="10" fill="#6b655b" text-anchor="middle">8 order rows</text>
   <rect x="200" y="38" width="150" height="46" rx="3" fill="none" stroke="#cabfac" stroke-width="1.5"/>
   <text x="275" y="58" font-size="11" fill="#1c1a17" text-anchor="middle">fact_tickets</text>
-  <text x="275" y="74" font-size="10" fill="#8b857a" text-anchor="middle">5 ticket rows</text>
+  <text x="275" y="74" font-size="10" fill="#6b655b" text-anchor="middle">5 ticket rows</text>
   <line x1="170" y1="61" x2="200" y2="61" stroke="#c8472b" stroke-width="1.5"/>
-  <text x="185" y="105" font-size="10" fill="#8b857a" text-anchor="middle">join on customer_key</text>
+  <text x="185" y="105" font-size="10" fill="#6b655b" text-anchor="middle">join on customer_key</text>
   <rect x="20" y="120" width="330" height="44" rx="3" fill="#f2e4de" stroke="#c8472b" stroke-width="1.5"/>
   <text x="185" y="140" font-size="11" fill="#a4391f" text-anchor="middle" font-weight="700">40 rows (8 × 5)</text>
   <text x="185" y="156" font-size="10" fill="#a4391f" text-anchor="middle">revenue 5× too high, tickets 8× too high</text>
-  <text x="185" y="186" font-size="10" fill="#8b857a" text-anchor="middle">no error is raised</text>
+  <text x="185" y="186" font-size="10" fill="#6b655b" text-anchor="middle">no error is raised</text>
   <line x1="390" y1="20" x2="390" y2="310" stroke="#ddd6c8" stroke-width="1"/>
   <text x="430" y="22" font-size="12" fill="#1c1a17" font-weight="700">Right: drill across</text>
   <rect x="430" y="38" width="150" height="46" rx="3" fill="none" stroke="#cabfac" stroke-width="1.5"/>
   <text x="505" y="58" font-size="11" fill="#1c1a17" text-anchor="middle">fact_sales</text>
-  <text x="505" y="74" font-size="10" fill="#8b857a" text-anchor="middle">group by product, month</text>
+  <text x="505" y="74" font-size="10" fill="#6b655b" text-anchor="middle">group by product, month</text>
   <rect x="610" y="38" width="150" height="46" rx="3" fill="none" stroke="#cabfac" stroke-width="1.5"/>
   <text x="685" y="58" font-size="11" fill="#1c1a17" text-anchor="middle">fact_tickets</text>
-  <text x="685" y="74" font-size="10" fill="#8b857a" text-anchor="middle">group by product, month</text>
-  <text x="595" y="104" font-size="10" fill="#8b857a" text-anchor="middle">aggregate each side first, separately</text>
+  <text x="685" y="74" font-size="10" fill="#6b655b" text-anchor="middle">group by product, month</text>
+  <text x="595" y="104" font-size="10" fill="#6b655b" text-anchor="middle">aggregate each side first, separately</text>
   <rect x="430" y="118" width="150" height="34" rx="3" fill="#eae3d5" stroke="#cabfac" stroke-width="1.5"/>
   <text x="505" y="139" font-size="10" fill="#1c1a17" text-anchor="middle">1 row per product/month</text>
   <rect x="610" y="118" width="150" height="34" rx="3" fill="#eae3d5" stroke="#cabfac" stroke-width="1.5"/>
   <text x="685" y="139" font-size="10" fill="#1c1a17" text-anchor="middle">1 row per product/month</text>
   <line x1="580" y1="135" x2="610" y2="135" stroke="#c8472b" stroke-width="1.5"/>
-  <text x="595" y="176" font-size="10" fill="#8b857a" text-anchor="middle">sort-merge on the conformed attributes</text>
+  <text x="595" y="176" font-size="10" fill="#6b655b" text-anchor="middle">sort-merge on the conformed attributes</text>
   <rect x="430" y="190" width="330" height="44" rx="3" fill="#e6efe6" stroke="#4a7a4a" stroke-width="1.5"/>
   <text x="595" y="210" font-size="11" fill="#2f5c2f" text-anchor="middle" font-weight="700">correct revenue and correct ticket count</text>
   <text x="595" y="226" font-size="10" fill="#2f5c2f" text-anchor="middle">result joined to result, not fact to fact</text>
   <line x1="20" y1="262" x2="780" y2="262" stroke="#ddd6c8" stroke-width="1"/>
   <text x="20" y="286" font-size="11" fill="#1c1a17" font-weight="700">The conformed dimension is the alignment key between two result sets.</text>
-  <text x="20" y="306" font-size="11" fill="#8b857a">It is not a join path between two fact tables.</text>
+  <text x="20" y="306" font-size="11" fill="#6b655b">It is not a join path between two fact tables.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The fan-out on the left completes without error. That is what makes it dangerous.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The fan-out on the left completes without error. That is what makes it dangerous.</figcaption>
 </figure>
 
 ## Two degrees of conformity

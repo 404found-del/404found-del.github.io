@@ -4,6 +4,24 @@ layout: default
 {%- assign words = content | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 | plus: 1 -%}
 
+{%- comment -%}
+  Table of contents, built at build time from the rendered <h2 id="..."> headings
+  so it is in the HTML for crawlers and readers without JavaScript. Shown only
+  when an essay has three or more sections. The FAQ heading lives in faq.html,
+  so it is appended separately.
+{%- endcomment -%}
+{%- assign h2parts = content | split: '<h2 id="' -%}
+{%- capture toc_items -%}
+  {%- for part in h2parts offset: 1 -%}
+    {%- assign hid = part | split: '"' | first -%}
+    {%- assign htext = part | split: '</h2>' | first | remove_first: hid | remove_first: '">' | strip_html | strip -%}
+    <li><a href="#{{ hid }}">{{ htext }}</a></li>
+  {%- endfor -%}
+  {%- if page.faq -%}<li><a href="#common-questions">Common questions</a></li>{%- endif -%}
+{%- endcapture -%}
+{%- assign show_toc = false -%}
+{%- if h2parts.size > 3 -%}{%- assign show_toc = true -%}{%- endif -%}
+
 <article class="article">
   <div class="wrap">
     {% include breadcrumbs.html %}
@@ -11,13 +29,13 @@ layout: default
       {%- if page.kicker -%}<p class="article__kicker">{{ page.kicker }}</p>{%- endif -%}
       <h1 class="article__title">{{ page.title }}</h1>
       <div class="article__meta">
-        <span>{{ page.date | date: "%B %-d, %Y" }}</span>
+        <span>{{ page.date | date: "%b %-d, %Y" }}</span>
         {%- assign published_day = page.date | date: "%Y-%m-%d" -%}
         {%- if page.last_modified_at -%}
           {%- assign updated_day = page.last_modified_at | date: "%Y-%m-%d" -%}
           {%- if updated_day != published_day -%}
         <span class="dot">/</span>
-        <span class="article__updated">Updated {{ page.last_modified_at | date: "%B %-d, %Y" }}</span>
+        <span class="article__updated">Updated {{ page.last_modified_at | date: "%b %-d, %Y" }}</span>
           {%- endif -%}
         {%- endif -%}
         <span class="dot">/</span>
@@ -26,12 +44,47 @@ layout: default
       </div>
     </header>
 
-    <div class="prose">
-      {{ content }}
+
+    <div class="article__layout{% if show_toc %} has-toc{% endif %}">
+      {%- if show_toc -%}
+      <nav class="toc toc--rail" aria-label="On this page">
+        <p class="toc__label">On this page</p>
+        <ol>{{ toc_items }}</ol>
+      </nav>
+      {%- endif -%}
+
+      {%- comment -%}
+        Answer first: the opening paragraph comes before the method box and the
+        phone table of contents, so it is on the first screen on a phone.
+      {%- endcomment -%}
+      {%- assign first_para = content | split: '</p>' | first -%}
+      {%- assign rest = content | remove_first: first_para | remove_first: '</p>' -%}
+      <div class="prose">
+        {{ first_para }}</p>
+        {%- if page.benchmark -%}
+        <aside class="method" aria-label="Method and raw data">
+          <p class="method__label">Measured · method &amp; raw data</p>
+          <p class="method__body">
+            Every figure below comes from
+            <a href="{{ '/benchmarks/' | append: page.benchmark.script | relative_url }}">{{ page.benchmark.script }}</a>,
+            run {{ page.benchmark.run }}. Raw results:
+            <a href="{{ '/benchmarks/' | append: page.benchmark.results | relative_url }}">{{ page.benchmark.results }}</a>.
+            <span class="method__setup">{{ page.benchmark.setup }}</span>
+          </p>
+        </aside>
+        {%- endif -%}
+        {%- if show_toc -%}
+        <details class="toc toc--inline">
+          <summary>On this page</summary>
+          <ol>{{ toc_items }}</ol>
+        </details>
+        {%- endif -%}
+        {{ rest }}
+      </div>
     </div>
 
     {% include faq.html %}
-    {% include related.html %}
+    {% include related.html body=content %}
     {% include subscribe.html %}
 
     <footer class="article__foot">

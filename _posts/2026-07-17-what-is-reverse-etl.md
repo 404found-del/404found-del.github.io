@@ -72,7 +72,7 @@ ship the governed "churn risk," not a copy-paste variant of it.
   <text x="115" y="125" font-size="12" fill="#f6f3ec" text-anchor="middle">source systems</text>
   <text x="115" y="145" font-size="10" fill="#8b857a" text-anchor="middle">apps · databases</text>
   <line x1="190" y1="115" x2="310" y2="115" stroke="#cabfac" stroke-width="2"/>
-  <text x="250" y="105" font-size="10" fill="#8b857a" text-anchor="middle">ELT / CDC →</text>
+  <text x="250" y="105" font-size="10" fill="#6b655b" text-anchor="middle">ELT / CDC →</text>
   <rect x="310" y="80" width="180" height="100" rx="6" fill="#c8472b"/>
   <text x="400" y="118" font-size="14" fill="#f6f3ec" text-anchor="middle" font-weight="700">warehouse</text>
   <text x="400" y="140" font-size="11" fill="#f6f3ec" text-anchor="middle">models · segments · scores</text>
@@ -86,9 +86,9 @@ ship the governed "churn risk," not a copy-paste variant of it.
   <text x="685" y="195" font-size="11" fill="#1c1a17" text-anchor="middle">support desk</text>
   <line x1="610" y1="62" x2="530" y2="90" stroke="#ddd6c8" stroke-width="1.5"/>
   <line x1="610" y1="190" x2="530" y2="160" stroke="#ddd6c8" stroke-width="1.5"/>
-  <text x="400" y="240" font-size="12" fill="#8b857a" text-anchor="middle">everything else flows in; reverse ETL is the one pipeline that flows out — carrying your best data to where it acts</text>
+  <text x="400" y="240" font-size="12" fill="#6b655b" text-anchor="middle">everything else flows in; reverse ETL is the one pipeline that flows out — carrying your best data to where it acts</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Everything else flows into the warehouse; reverse ETL is the one pipeline that flows out.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Everything else flows into the warehouse; reverse ETL is the one pipeline that flows out.</figcaption>
 </figure>
 
 ## The part the category name hides

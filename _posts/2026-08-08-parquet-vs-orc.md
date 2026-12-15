@@ -5,6 +5,11 @@ topic: "Engineering"
 description: "Received wisdom says ORC compresses better. Measured at matched codecs on 3M rows, Parquet was 23-26% smaller and faster on every axis. Here's the honest call."
 date: 2026-08-08 07:00:00 +0530
 last_modified_at: 2026-08-08
+benchmark:
+  script: "file-format-benchmark.py"
+  results: "results-2026-07-26.json"
+  setup: "pyarrow 25.0.0 · 3,000,000 rows × 11 columns"
+  run: "July 26, 2026"
 faq:
   - q: "Is Parquet or ORC better?"
     a: "For a new lakehouse, Parquet, and by a wider margin than the usual advice suggests. Benchmarked at matched compression codecs on a realistic 3-million-row table, Parquet was 23-26% smaller than ORC, wrote faster, and scanned faster. ORC remains the right choice where a Hive-centric stack already expects it, or where you need Hive's ACID support, but the common claim that ORC compresses better did not survive measurement."
@@ -83,9 +88,9 @@ compresses better" is not a default you can assume.**
   <text x="20" y="208" font-size="11" fill="#1c1a17" font-weight="700">How the usual comparison gets it backwards</text>
   <text x="20" y="230" font-size="11" fill="#56514a">Parquet + Snappy  vs  ORC + Zlib  →  ORC looks smaller</text>
   <text x="20" y="250" font-size="11" fill="#a4391f">but that compares CODECS, not formats. Zlib compresses harder than Snappy.</text>
-  <text x="20" y="276" font-size="11" fill="#8b857a">Match the codec and the result reverses. One dataset, pyarrow's ORC writer, defaults.</text>
+  <text x="20" y="276" font-size="11" fill="#6b655b">Match the codec and the result reverses. One dataset, pyarrow's ORC writer, defaults.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The comparison everyone runs measures the codec. Match it, and the ranking flips.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The comparison everyone runs measures the codec. Match it, and the ranking flips.</figcaption>
 </figure>
 
 ## What genuinely separates them

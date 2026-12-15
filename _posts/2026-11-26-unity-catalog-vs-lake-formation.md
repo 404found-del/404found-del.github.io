@@ -119,7 +119,7 @@ and is billed as serverless usage.
   <text x="200" y="149" font-size="10" fill="#a4391f" text-anchor="middle">rows, columns, cells enforced</text>
   <rect x="20" y="172" width="360" height="54" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="5 4"/>
   <text x="200" y="194" font-size="11" fill="#56514a" text-anchor="middle">third-party via Iceberg REST</text>
-  <text x="200" y="213" font-size="10" fill="#8b857a" text-anchor="middle">full table access only, no filtering</text>
+  <text x="200" y="213" font-size="10" fill="#6b655b" text-anchor="middle">full table access only, no filtering</text>
   <line x1="20" y1="262" x2="380" y2="262" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <rect x="20" y="290" width="360" height="40" rx="6" fill="#c8472b"/>
   <text x="200" y="315" font-size="12" fill="#f6f3ec" text-anchor="middle">Unity Catalog (catalog + governance)</text>
@@ -131,9 +131,9 @@ and is billed as serverless usage.
   <text x="200" y="451" font-size="10" fill="#a4391f" text-anchor="middle">enforced on serverless, billed</text>
   <rect x="20" y="474" width="360" height="54" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="5 4"/>
   <text x="200" y="496" font-size="11" fill="#56514a" text-anchor="middle">other external engines</text>
-  <text x="200" y="515" font-size="10" fill="#8b857a" text-anchor="middle">table access; masked tables not vended</text>
-  <text x="200" y="566" font-size="10" fill="#8b857a" text-anchor="middle">solid: fine-grained rules hold</text>
-  <text x="200" y="584" font-size="10" fill="#8b857a" text-anchor="middle">dashed: the table is the smallest unit</text>
+  <text x="200" y="515" font-size="10" fill="#6b655b" text-anchor="middle">table access; masked tables not vended</text>
+  <text x="200" y="566" font-size="10" fill="#6b655b" text-anchor="middle">solid: fine-grained rules hold</text>
+  <text x="200" y="584" font-size="10" fill="#6b655b" text-anchor="middle">dashed: the table is the smallest unit</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="ucvlf-t ucvlf-d">
   <title id="ucvlf-t">Where fine-grained access control stops in Lake Formation and Unity Catalog</title>
@@ -152,7 +152,7 @@ and is billed as serverless usage.
   <text x="200" y="193" font-size="11" fill="#a4391f" text-anchor="middle">rows, columns, cells enforced</text>
   <rect x="30" y="216" width="340" height="56" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="5 4"/>
   <text x="200" y="239" font-size="12" fill="#56514a" text-anchor="middle">third-party via Iceberg REST</text>
-  <text x="200" y="259" font-size="11" fill="#8b857a" text-anchor="middle">full table access only, no filtering</text>
+  <text x="200" y="259" font-size="11" fill="#6b655b" text-anchor="middle">full table access only, no filtering</text>
   <rect x="430" y="150" width="340" height="56" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="600" y="173" font-size="12" fill="#1c1a17" text-anchor="middle">Databricks compute</text>
   <text x="600" y="193" font-size="11" fill="#a4391f" text-anchor="middle">row filters, column masks, ABAC</text>
@@ -161,13 +161,13 @@ and is billed as serverless usage.
   <text x="600" y="259" font-size="11" fill="#a4391f" text-anchor="middle">enforced on serverless, billed</text>
   <rect x="430" y="282" width="340" height="44" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="5 4"/>
   <text x="600" y="303" font-size="12" fill="#56514a" text-anchor="middle">other external engines</text>
-  <text x="600" y="319" font-size="10" fill="#8b857a" text-anchor="middle">table access; masked tables not vended</text>
+  <text x="600" y="319" font-size="10" fill="#6b655b" text-anchor="middle">table access; masked tables not vended</text>
   <line x1="400" y1="40" x2="400" y2="330" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="200" y="304" font-size="10" fill="#8b857a" text-anchor="middle">solid: fine-grained rules hold</text>
-  <text x="200" y="320" font-size="10" fill="#8b857a" text-anchor="middle">dashed: the table is the smallest unit</text>
-  <text x="400" y="352" font-size="11" fill="#8b857a" text-anchor="middle">both enforce rows and columns only inside engines they trust</text>
+  <text x="200" y="304" font-size="10" fill="#6b655b" text-anchor="middle">solid: fine-grained rules hold</text>
+  <text x="200" y="320" font-size="10" fill="#6b655b" text-anchor="middle">dashed: the table is the smallest unit</text>
+  <text x="400" y="352" font-size="11" fill="#6b655b" text-anchor="middle">both enforce rows and columns only inside engines they trust</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Same limit on both sides. Unity has pushed it one engine further, and charges for the push.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Same limit on both sides. Unity has pushed it one engine further, and charges for the push.</figcaption>
 </figure>
 
 The practical reading: if every engine that reads sensitive tables is on the

@@ -60,10 +60,10 @@ don't. Here it is, with an example.
   <text x="710" y="131" font-size="11" fill="#1c1a17" text-anchor="middle">finance mart ★</text>
   <rect x="650" y="170" width="120" height="44" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="710" y="197" font-size="11" fill="#1c1a17" text-anchor="middle">marketing mart ★</text>
-  <text x="400" y="280" font-size="12" fill="#8b857a" text-anchor="middle">the CIF: integrate everything into a normalized EDW first; marts are derived, dependent views</text>
-  <text x="400" y="302" font-size="12" fill="#8b857a" text-anchor="middle">★ = dimensional star schemas — Inmon and Kimball agree on the serving layer's shape</text>
+  <text x="400" y="280" font-size="12" fill="#6b655b" text-anchor="middle">the CIF: integrate everything into a normalized EDW first; marts are derived, dependent views</text>
+  <text x="400" y="302" font-size="12" fill="#6b655b" text-anchor="middle">★ = dimensional star schemas — Inmon and Kimball agree on the serving layer's shape</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The Corporate Information Factory: integrate everything into a normalized EDW first; marts are derived, dependent views.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The Corporate Information Factory: integrate everything into a normalized EDW first; marts are derived, dependent views.</figcaption>
 </figure>
 
 Four properties define the EDW at the centre, in Inmon's own terms: it is

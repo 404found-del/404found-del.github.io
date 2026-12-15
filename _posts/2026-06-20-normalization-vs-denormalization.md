@@ -61,8 +61,8 @@ is faster and far easier to write.
 <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="normalization-vs-denormalization-t normalization-vs-denormalization-d">
   <title id="normalization-vs-denormalization-t">Normalized versus denormalized storage</title>
   <desc id="normalization-vs-denormalization-d">Normalized data stored once across several linked tables, contrasted with denormalized data that repeats values in one wide table so queries avoid joins.</desc>
-  <text x="180" y="32" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">NORMALIZED</text>
-  <text x="560" y="32" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">DENORMALIZED</text>
+  <text x="180" y="32" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">NORMALIZED</text>
+  <text x="560" y="32" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">DENORMALIZED</text>
   <line x1="380" y1="48" x2="380" y2="300" stroke="#ddd6c8" stroke-width="1" stroke-dasharray="4 5"/>
   <!-- NORMALIZED: 3 linked tables -->
   <g stroke="#cabfac" stroke-width="1.5">
@@ -83,9 +83,9 @@ is faster and far easier to write.
     <line x1="436" y1="120" x2="684" y2="120" stroke="#cabfac"/>
     <line x1="524" y1="96" x2="524" y2="216" stroke="#eee5d6"/>
     <line x1="604" y1="96" x2="604" y2="216" stroke="#eee5d6"/>
-    <text x="480" y="113" text-anchor="middle" font-size="11" fill="#8b857a">order</text>
-    <text x="564" y="113" text-anchor="middle" font-size="11" fill="#8b857a">customer</text>
-    <text x="644" y="113" text-anchor="middle" font-size="11" fill="#8b857a">product</text>
+    <text x="480" y="113" text-anchor="middle" font-size="11" fill="#6b655b">order</text>
+    <text x="564" y="113" text-anchor="middle" font-size="11" fill="#6b655b">customer</text>
+    <text x="644" y="113" text-anchor="middle" font-size="11" fill="#6b655b">product</text>
     <g fill="#56514a" font-size="11">
       <text x="480" y="140" text-anchor="middle">#1001</text><text x="564" y="140" text-anchor="middle">Acme</text><text x="644" y="140" text-anchor="middle">Buds</text>
       <text x="480" y="162" text-anchor="middle">#1002</text><text x="564" y="162" text-anchor="middle">Acme</text><text x="644" y="162" text-anchor="middle">Cable</text>
@@ -96,7 +96,7 @@ is faster and far easier to write.
   <text x="560" y="262" text-anchor="middle" font-size="10" fill="#56514a">everything inline · values repeat</text>
   <text x="560" y="277" text-anchor="middle" font-size="10" fill="#56514a">query reads one table, no joins</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#8b857a;margin-top:0.5rem;">Normalized data is stored once across linked tables; denormalized data repeats values in one wide table to avoid joins.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#6b655b;margin-top:0.5rem;">Normalized data is stored once across linked tables; denormalized data repeats values in one wide table to avoid joins.</figcaption>
 </figure>
 
 ## A worked example

@@ -114,7 +114,7 @@ Databricks' catalog, that's
   <text x="200" y="174" font-size="10" fill="#56514a" text-anchor="middle">RBAC per table + namespace</text>
   <rect x="60" y="190" width="280" height="26" rx="4" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.2"/>
   <text x="200" y="208" font-size="10" fill="#56514a" text-anchor="middle">credential vending · REST spec</text>
-  <text x="200" y="240" font-size="10" fill="#8b857a" text-anchor="middle">Spark · Flink · Trino · DuckDB · Presto</text>
+  <text x="200" y="240" font-size="10" fill="#6b655b" text-anchor="middle">Spark · Flink · Trino · DuckDB · Presto</text>
   <line x1="460" y1="110" x2="740" y2="110" stroke="#1c1a17" stroke-width="2.5"/>
   <circle cx="500" cy="110" r="7" fill="#1c1a17"/>
   <circle cx="710" cy="110" r="7" fill="#c8472b"/>
@@ -125,13 +125,13 @@ Databricks' catalog, that's
   <circle cx="660" cy="176" r="6" fill="#c8472b"/>
   <text x="630" y="200" font-size="10" fill="#a4391f" text-anchor="middle">branch: 3 tables rewritten together</text>
   <text x="712" y="98" font-size="10" fill="#a4391f" text-anchor="end">merged atomically →</text>
-  <text x="600" y="240" font-size="10" fill="#8b857a" text-anchor="middle">multi-table transactions · rollback · zero-copy test envs</text>
+  <text x="600" y="240" font-size="10" fill="#6b655b" text-anchor="middle">multi-table transactions · rollback · zero-copy test envs</text>
   <line x1="400" y1="46" x2="400" y2="258" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <rect x="140" y="276" width="520" height="42" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5"/>
   <text x="400" y="294" font-size="11" fill="#1c1a17" text-anchor="middle">announced 2024: Nessie merges into Polaris, Nessie retired</text>
   <text x="400" y="311" font-size="11" fill="#a4391f" text-anchor="middle">mid-2026: it has not happened. Both projects are active and separate.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">One line versus branchable state. And a merger announcement that guidance still repeats two years on.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">One line versus branchable state. And a merger announcement that guidance still repeats two years on.</figcaption>
 </figure>
 
 ## Why the merger stalled, and why you shouldn't plan around it resuming

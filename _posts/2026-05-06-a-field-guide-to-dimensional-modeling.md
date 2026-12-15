@@ -122,9 +122,9 @@ The model can't answer that. The business has to.
   <text x="664" y="130" font-size="10" fill="#f6f3ec" text-anchor="middle">SCD type, per dimension</text>
   <rect x="30" y="182" width="744" height="40" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="402" y="207" font-size="11" fill="#1c1a17" text-anchor="middle">everything else — surrogate keys, conformed dimensions, fact types — follows from these three</text>
-  <text x="402" y="258" font-size="12" fill="#8b857a" text-anchor="middle">the grain is the one you cannot add later: a table built without it has no fixed meaning to recover</text>
+  <text x="402" y="258" font-size="12" fill="#6b655b" text-anchor="middle">the grain is the one you cannot add later: a table built without it has no fixed meaning to recover</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Three decisions, in order. Skip the second and no amount of tooling recovers it later.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Three decisions, in order. Skip the second and no amount of tooling recovers it later.</figcaption>
 </figure>
 
 ## When *not* to reach for it

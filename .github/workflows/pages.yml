@@ -98,9 +98,19 @@ jobs:
                    _site/benchmarks/small-files-benchmark.py \
                    _site/benchmarks/results-small-files-2026-11-08.json \
                    _site/benchmarks/ducklake-vs-iceberg-benchmark.py \
-                   _site/benchmarks/results-ducklake-vs-iceberg-2026-12-13.json; do
+                   _site/benchmarks/results-ducklake-vs-iceberg-2026-12-13.json \
+                   _site/assets/fonts/newsreader-latin-opsz-normal.woff2 \
+                   _site/assets/fonts/fraunces-latin-opsz-normal.woff2 \
+                   _site/assets/fonts/ibm-plex-mono-latin-400-normal.woff2; do
             test -f "$p" || note "missing from build output: $p"
           done
+
+          echo "--- fonts are self-hosted ---"
+          # Third-party font CSS loaded async caused a large layout shift on first
+          # visit (measured 0.71-0.82 CLS, Dec 2026). Fonts now live in /assets/fonts.
+          if grep -rl 'fonts.googleapis.com' _site --include='*.html' | head -1 | grep -q .; then
+            note "a page still loads Google Fonts; fonts must be self-hosted"
+          fi
 
           echo "--- no future-dated posts ---"
           # Jekyll's default future:false silently DROPS posts dated ahead of

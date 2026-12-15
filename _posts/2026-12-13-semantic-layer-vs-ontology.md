@@ -127,8 +127,8 @@ without being bolted to something that aggregates.
   <line x1="156" y1="462" x2="184" y2="462" stroke="#a4391f" stroke-width="2"/>
   <line x1="216" y1="462" x2="244" y2="462" stroke="#a4391f" stroke-width="2"/>
   <text x="200" y="502" font-size="12" fill="#a4391f" text-anchor="middle" font-weight="700">connected entities</text>
-  <text x="200" y="548" font-size="10" fill="#8b857a" text-anchor="middle">both declare concepts once;</text>
-  <text x="200" y="566" font-size="10" fill="#8b857a" text-anchor="middle">one aggregates, the other connects</text>
+  <text x="200" y="548" font-size="10" fill="#6b655b" text-anchor="middle">both declare concepts once;</text>
+  <text x="200" y="566" font-size="10" fill="#6b655b" text-anchor="middle">one aggregates, the other connects</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="slo-t slo-d">
   <title id="slo-t">Semantic layer and ontology answer different questions</title>
@@ -158,9 +158,9 @@ without being bolted to something that aggregates.
   <line x1="557" y1="214" x2="583" y2="214" stroke="#a4391f" stroke-width="2"/>
   <line x1="617" y1="214" x2="643" y2="214" stroke="#a4391f" stroke-width="2"/>
   <text x="600" y="256" font-size="12" fill="#a4391f" text-anchor="middle" font-weight="700">connected entities</text>
-  <text x="400" y="300" font-size="12" fill="#8b857a" text-anchor="middle">both declare business concepts once, outside any one application; one aggregates, the other connects</text>
+  <text x="400" y="300" font-size="12" fill="#6b655b" text-anchor="middle">both declare business concepts once, outside any one application; one aggregates, the other connects</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Same concepts, different jobs. The semantic layer's answer is a figure; the ontology's is a set of things and how they connect.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Same concepts, different jobs. The semantic layer's answer is a figure; the ontology's is a set of things and how they connect.</figcaption>
 </figure>
 
 ## Where they genuinely overlap

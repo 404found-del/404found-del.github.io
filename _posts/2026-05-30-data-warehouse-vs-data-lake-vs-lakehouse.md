@@ -40,7 +40,7 @@ diagram, and how to choose.
   <desc id="data-warehouse-vs-data-lake-vs-lakehouse-d">Three architectures in sequence: the warehouse with structured, governed tables; the data lake with cheap raw files and no guarantees; and the lakehouse, which keeps lake storage and adds a table-format layer to supply the warehouse's structure and guarantees.</desc>
   <!-- Panel 1: Warehouse -->
   <rect x="20" y="54" width="236" height="226" rx="8" fill="#fdfcf9" stroke="#cabfac"/>
-  <text x="138" y="44" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">WAREHOUSE</text>
+  <text x="138" y="44" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">WAREHOUSE</text>
   <g>
     <rect x="78" y="96" width="120" height="30" rx="3" fill="#f0ece2" stroke="#cabfac"/><rect x="78" y="96" width="120" height="9" rx="3" fill="#c8472b" opacity="0.75"/>
     <rect x="78" y="138" width="120" height="30" rx="3" fill="#f0ece2" stroke="#cabfac"/><rect x="78" y="138" width="120" height="9" rx="3" fill="#c8472b" opacity="0.75"/>
@@ -50,7 +50,7 @@ diagram, and how to choose.
   <text x="138" y="264" text-anchor="middle" font-size="10" fill="#56514a">schema-on-write</text>
   <!-- Panel 2: Lake -->
   <rect x="282" y="54" width="236" height="226" rx="8" fill="#fdfcf9" stroke="#cabfac"/>
-  <text x="400" y="44" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">DATA LAKE</text>
+  <text x="400" y="44" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">DATA LAKE</text>
   <g fill="#e7e1d4" stroke="#cabfac">
     <rect x="318" y="100" width="40" height="26" rx="3"/>
     <rect x="372" y="112" width="34" height="34" rx="17"/>
@@ -64,7 +64,7 @@ diagram, and how to choose.
   <text x="400" y="264" text-anchor="middle" font-size="10" fill="#56514a">schema-on-read · cheap</text>
   <!-- Panel 3: Lakehouse -->
   <rect x="544" y="54" width="236" height="226" rx="8" fill="#fdfcf9" stroke="#cabfac"/>
-  <text x="662" y="44" text-anchor="middle" font-size="13" fill="#c8472b" font-weight="600" letter-spacing="1">LAKEHOUSE</text>
+  <text x="662" y="44" text-anchor="middle" font-size="13" fill="#a4391f" font-weight="600" letter-spacing="1">LAKEHOUSE</text>
   <!-- top: tables -->
   <g>
     <rect x="592" y="92" width="64" height="26" rx="3" fill="#f0ece2" stroke="#cabfac"/><rect x="592" y="92" width="64" height="8" rx="3" fill="#c8472b" opacity="0.75"/>
@@ -84,7 +84,7 @@ diagram, and how to choose.
   <text x="662" y="252" text-anchor="middle" font-size="10" fill="#56514a">cheap storage +</text>
   <text x="662" y="266" text-anchor="middle" font-size="10" fill="#56514a">ACID &amp; schema</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#8b857a;margin-top:0.5rem;">The lakehouse keeps the lake's cheap raw storage and adds a table-format layer that gives it a warehouse's structure and guarantees.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#6b655b;margin-top:0.5rem;">The lakehouse keeps the lake's cheap raw storage and adds a table-format layer that gives it a warehouse's structure and guarantees.</figcaption>
 </figure>
 
 ## Data warehouse: structure first

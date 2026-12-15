@@ -97,10 +97,10 @@ consciously accepted.
   <text x="650" y="150" font-size="11" fill="#56514a" text-anchor="middle">polls updated_at</text>
   <text x="650" y="170" font-size="11" fill="#a4391f" text-anchor="middle">misses deletes entirely</text>
   <text x="650" y="190" font-size="11" fill="#a4391f" text-anchor="middle">misses states between polls</text>
-  <text x="400" y="242" font-size="12" fill="#8b857a" text-anchor="middle">a deleted row leaves nothing behind to poll — which is why the log is the gold standard</text>
-  <text x="400" y="272" font-size="12" fill="#8b857a" text-anchor="middle">default to log-based; treat the other two as compromises you consciously accepted</text>
+  <text x="400" y="242" font-size="12" fill="#6b655b" text-anchor="middle">a deleted row leaves nothing behind to poll — which is why the log is the gold standard</text>
+  <text x="400" y="272" font-size="12" fill="#6b655b" text-anchor="middle">default to log-based; treat the other two as compromises you consciously accepted</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Same source, three taps: only the log sees deletes, ordering, and every intermediate state.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Same source, three taps: only the log sees deletes, ordering, and every intermediate state.</figcaption>
 </figure>
 
 ## The caveat nobody puts on the box

@@ -73,7 +73,7 @@ across producers and consumers is a first-class concern.
   <text x="210" y="110" font-size="10" fill="#56514a" text-anchor="middle">read 1 column → touch 1 stripe</text>
   <rect x="70" y="126" width="280" height="26" rx="4" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5"/>
   <text x="210" y="144" font-size="10" fill="#56514a" text-anchor="middle">like values → compress hard</text>
-  <text x="210" y="184" font-size="11" fill="#8b857a" text-anchor="middle">→ fast reads, small size, analytics</text>
+  <text x="210" y="184" font-size="11" fill="#6b655b" text-anchor="middle">→ fast reads, small size, analytics</text>
   <text x="590" y="34" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">Row-based — Avro</text>
   <rect x="450" y="50" width="280" height="34" rx="4" fill="#1c1a17"/>
   <text x="590" y="72" font-size="11" fill="#f6f3ec" text-anchor="middle">row1{all fields} ┃ row2{all fields}</text>
@@ -81,11 +81,11 @@ across producers and consumers is a first-class concern.
   <text x="590" y="110" font-size="10" fill="#56514a" text-anchor="middle">write a record → one append</text>
   <rect x="450" y="126" width="280" height="26" rx="4" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5"/>
   <text x="590" y="144" font-size="10" fill="#56514a" text-anchor="middle">schema travels with the data</text>
-  <text x="590" y="184" font-size="11" fill="#8b857a" text-anchor="middle">→ fast writes, streaming, exchange</text>
-  <text x="400" y="240" font-size="12" fill="#8b857a" text-anchor="middle">the layout is the whole argument: columnar optimizes reading a few columns,</text>
-  <text x="400" y="262" font-size="12" fill="#8b857a" text-anchor="middle">row-based optimizes writing and moving whole records</text>
+  <text x="590" y="184" font-size="11" fill="#6b655b" text-anchor="middle">→ fast writes, streaming, exchange</text>
+  <text x="400" y="240" font-size="12" fill="#6b655b" text-anchor="middle">the layout is the whole argument: columnar optimizes reading a few columns,</text>
+  <text x="400" y="262" font-size="12" fill="#6b655b" text-anchor="middle">row-based optimizes writing and moving whole records</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Choose the axis first — columnar for analytics, row-based for streaming — and the rest is ecosystem.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Choose the axis first — columnar for analytics, row-based for streaming — and the rest is ecosystem.</figcaption>
 </figure>
 
 ## Parquet vs ORC: the narrower call

@@ -111,7 +111,7 @@ Inmon does up front; skip it and the method quietly fails.
   <text x="200" y="208" font-size="10" fill="#1c1a17" text-anchor="middle">mart</text>
   <rect x="264" y="186" width="96" height="34" rx="4" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.4"/>
   <text x="312" y="208" font-size="10" fill="#1c1a17" text-anchor="middle">mart</text>
-  <text x="200" y="244" font-size="10" fill="#8b857a" text-anchor="middle">marts are dependent — derived from the core</text>
+  <text x="200" y="244" font-size="10" fill="#6b655b" text-anchor="middle">marts are dependent — derived from the core</text>
   <text x="200" y="266" font-size="10" fill="#a4391f" text-anchor="middle">value arrives late · consistency by construction</text>
   <line x1="30" y1="292" x2="370" y2="292" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <text x="200" y="322" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">Kimball — bottom-up</text>
@@ -135,10 +135,10 @@ Inmon does up front; skip it and the method quietly fails.
   <rect x="40" y="478" width="320" height="46" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="200" y="498" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">conformed dimensions</text>
   <text x="200" y="516" font-size="10" fill="#56514a" text-anchor="middle">the bus that makes the marts one warehouse</text>
-  <text x="200" y="552" font-size="10" fill="#8b857a" text-anchor="middle">the enterprise view emerges from the marts</text>
+  <text x="200" y="552" font-size="10" fill="#6b655b" text-anchor="middle">the enterprise view emerges from the marts</text>
   <text x="200" y="574" font-size="10" fill="#a4391f" text-anchor="middle">value arrives early · consistency is your discipline</text>
-  <text x="200" y="608" font-size="10" fill="#8b857a" text-anchor="middle">each method's signature weakness</text>
-  <text x="200" y="624" font-size="10" fill="#8b857a" text-anchor="middle">is the other's signature strength</text>
+  <text x="200" y="608" font-size="10" fill="#6b655b" text-anchor="middle">each method's signature weakness</text>
+  <text x="200" y="624" font-size="10" fill="#6b655b" text-anchor="middle">is the other's signature strength</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="kimball-vs-inmon-t kimball-vs-inmon-d">
   <title id="kimball-vs-inmon-t">Inmon top-down versus Kimball bottom-up</title>
@@ -160,7 +160,7 @@ Inmon does up front; skip it and the method quietly fails.
   <text x="200" y="226" font-size="10" fill="#1c1a17" text-anchor="middle">mart</text>
   <rect x="252" y="204" width="86" height="34" rx="4" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.4"/>
   <text x="295" y="226" font-size="10" fill="#1c1a17" text-anchor="middle">mart</text>
-  <text x="200" y="266" font-size="10" fill="#8b857a" text-anchor="middle">marts are dependent — derived from the core</text>
+  <text x="200" y="266" font-size="10" fill="#6b655b" text-anchor="middle">marts are dependent — derived from the core</text>
   <text x="200" y="290" font-size="10" fill="#a4391f" text-anchor="middle">value arrives late · consistency by construction</text>
   <rect x="460" y="44" width="280" height="30" rx="4" fill="#1c1a17"/>
   <text x="600" y="64" font-size="11" fill="#f6f3ec" text-anchor="middle">source systems</text>
@@ -182,12 +182,12 @@ Inmon does up front; skip it and the method quietly fails.
   <rect x="460" y="192" width="280" height="46" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="600" y="212" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">conformed dimensions</text>
   <text x="600" y="230" font-size="11" fill="#56514a" text-anchor="middle">the bus that makes the marts one warehouse</text>
-  <text x="600" y="266" font-size="10" fill="#8b857a" text-anchor="middle">the enterprise view emerges from the marts</text>
+  <text x="600" y="266" font-size="10" fill="#6b655b" text-anchor="middle">the enterprise view emerges from the marts</text>
   <text x="600" y="290" font-size="10" fill="#a4391f" text-anchor="middle">value arrives early · consistency is your discipline</text>
   <line x1="400" y1="40" x2="400" y2="300" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="400" y="334" font-size="12" fill="#8b857a" text-anchor="middle">each method's signature weakness is the other's signature strength</text>
+  <text x="400" y="334" font-size="12" fill="#6b655b" text-anchor="middle">each method's signature weakness is the other's signature strength</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">One decision, two orders: integrate first and deliver later, or deliver first and integrate as you go.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">One decision, two orders: integrate first and deliver later, or deliver first and integrate as you go.</figcaption>
 </figure>
 
 ## The real trade-off

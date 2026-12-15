@@ -134,7 +134,7 @@ disagree.
   <text x="400" y="242" font-size="12" fill="#1c1a17" text-anchor="middle">special case: need git-like branching of the catalog?</text>
   <text x="400" y="260" font-size="12" fill="#1c1a17" text-anchor="middle">→ Nessie</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The catalog decision follows gravity — with neutrality as the deliberate exception.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The catalog decision follows gravity — with neutrality as the deliberate exception.</figcaption>
 </figure>
 
 ## The honest trade-offs

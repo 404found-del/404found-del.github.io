@@ -16,10 +16,10 @@
 {%- if crumb_mid_name -%}
 <nav class="breadcrumbs" aria-label="Breadcrumb" style="font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.1rem;">
   <a href="{{ '/' | relative_url }}" style="color:var(--ink-faint);text-decoration:none;">Home</a>
-  <span style="color:var(--line);padding:0 0.35rem;">/</span>
+  <span style="color:var(--line-strong);padding:0 0.35rem;">/</span>
   <a href="{{ crumb_mid_url | relative_url }}" style="color:var(--ink-faint);text-decoration:none;">{{ crumb_mid_name }}</a>
-  <span style="color:var(--line);padding:0 0.35rem;">/</span>
-  <span style="color:var(--accent-deep);">{{ page.title | truncate: 48 }}</span>
+  <span class="crumb-last" style="color:var(--line-strong);padding:0 0.35rem;">/</span>
+  <span class="crumb-last" style="color:var(--accent-deep);">{{ page.title | truncate: 48 }}</span>
 </nav>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[

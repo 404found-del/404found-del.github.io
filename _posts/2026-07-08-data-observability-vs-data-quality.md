@@ -94,9 +94,9 @@ and models downstream in its blast radius.
   <text x="580" y="142" font-size="11" fill="#f6f3ec" text-anchor="middle">catches: unanticipated drift</text>
   <rect x="450" y="164" width="260" height="34" rx="4" fill="#f6f3ec" stroke="#c8472b" stroke-width="1.5"/>
   <text x="580" y="186" font-size="11" fill="#a4391f" text-anchor="middle">misses: always-been-wrong data</text>
-  <text x="400" y="275" font-size="12" fill="#8b857a" text-anchor="middle">each one's blind spot is the other one's job — that's why "vs" is the wrong word</text>
+  <text x="400" y="275" font-size="12" fill="#6b655b" text-anchor="middle">each one's blind spot is the other one's job — that's why "vs" is the wrong word</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Rules catch what you predicted; baselines catch what you didn't. Each one's blind spot is the other one's job.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Rules catch what you predicted; baselines catch what you didn't. Each one's blind spot is the other one's job.</figcaption>
 </figure>
 
 ## The part the vendors won't say

@@ -5,6 +5,11 @@ topic: "Engineering"
 description: "Copy-on-write rewrites whole files on update; merge-on-read annotates them and resolves at read time. The trade is write cost against read cost, with arithmetic."
 date: 2026-07-26 09:00:00 +0530
 last_modified_at: 2026-12-13
+benchmark:
+  script: "delete-mode-benchmark.py"
+  results: "results-delete-mode-2026-09-14.json"
+  setup: "deltalake 1.6.3 · pyiceberg 0.12.0 · pyarrow 25.0.0 · 1,000,000 rows"
+  run: "September 14, 2026"
 faq:
   - q: "Is there such a thing as copy-on-read or merge-on-write?"
     a: "Not as table-format strategies. The two real options are copy-on-write, which pays at write time by rewriting whole data files, and merge-on-read, which pays at read time by merging delete files or deletion vectors into results. 'Copy-on-read' and 'merge-on-write' are crossed versions of those names; copy-on-read is used in some operating-system and storage contexts for something unrelated. If you see them in lakehouse documentation, the author almost certainly means one of the two real modes."
@@ -79,10 +84,10 @@ subtract the dead rows from every file they scan.
   <desc id="mor-cow-d">Two panels showing what happens when one row changes. Under copy-on-write, the entire data file containing that row is rewritten as a new file, so the writer pays and the reader gets a clean table. Under merge-on-read, the original file is left in place and a small deletion vector is written alongside it, so the writer is cheap and the reader must apply the deletion vector at query time until compaction folds it in.</desc>
   <text x="200" y="28" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">Copy-on-write</text>
   <text x="600" y="28" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">Merge-on-read</text>
-  <text x="400" y="58" font-size="11" fill="#8b857a" text-anchor="middle">one row changes in a 128 MB file</text>
+  <text x="400" y="58" font-size="11" fill="#6b655b" text-anchor="middle">one row changes in a 128 MB file</text>
   <rect x="70" y="76" width="260" height="46" rx="5" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="200" y="98" font-size="11" fill="#1c1a17" text-anchor="middle">part-001.parquet · 128 MB</text>
-  <text x="200" y="114" font-size="10" fill="#8b857a" text-anchor="middle">marked for expiry</text>
+  <text x="200" y="114" font-size="10" fill="#6b655b" text-anchor="middle">marked for expiry</text>
   <line x1="200" y1="122" x2="200" y2="152" stroke="#cabfac" stroke-width="2"/>
   <text x="248" y="142" font-size="10" fill="#a4391f">rewrite all</text>
   <rect x="70" y="152" width="260" height="46" rx="5" fill="#c8472b"/>
@@ -91,7 +96,7 @@ subtract the dead rows from every file they scan.
   <text x="200" y="232" font-size="11" fill="#56514a" text-anchor="middle">writer pays · reader sees a clean table</text>
   <rect x="470" y="76" width="260" height="46" rx="5" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="600" y="98" font-size="11" fill="#1c1a17" text-anchor="middle">part-001.parquet · 128 MB</text>
-  <text x="600" y="114" font-size="10" fill="#8b857a" text-anchor="middle">untouched</text>
+  <text x="600" y="114" font-size="10" fill="#6b655b" text-anchor="middle">untouched</text>
   <line x1="600" y1="122" x2="600" y2="152" stroke="#cabfac" stroke-width="2"/>
   <text x="648" y="142" font-size="10" fill="#a4391f">annotate</text>
   <rect x="470" y="152" width="120" height="46" rx="5" fill="#1c1a17"/>
@@ -102,10 +107,10 @@ subtract the dead rows from every file they scan.
   <text x="668" y="190" font-size="11" fill="#f6f3ec" text-anchor="middle">~KB</text>
   <text x="600" y="232" font-size="11" fill="#56514a" text-anchor="middle">writer is cheap · reader subtracts at query time</text>
   <line x1="400" y1="70" x2="400" y2="250" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="400" y="286" font-size="12" fill="#8b857a" text-anchor="middle">the cost doesn't disappear — it moves, from the writer to the reader</text>
-  <text x="400" y="310" font-size="12" fill="#8b857a" text-anchor="middle">and compaction is the bill coming due on a schedule you choose</text>
+  <text x="400" y="286" font-size="12" fill="#6b655b" text-anchor="middle">the cost doesn't disappear — it moves, from the writer to the reader</text>
+  <text x="400" y="310" font-size="12" fill="#6b655b" text-anchor="middle">and compaction is the bill coming due on a schedule you choose</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Same change, two places to put the cost: rewrite now, or reconcile on every read until you compact.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Same change, two places to put the cost: rewrite now, or reconcile on every read until you compact.</figcaption>
 </figure>
 
 ## Measured: what a small delete actually costs

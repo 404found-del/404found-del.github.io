@@ -77,10 +77,10 @@ those entities. It has three parts, and they are not equally hard.
   <line x1="20" y1="466" x2="380" y2="466" stroke="#ddd6c8" stroke-width="1"/>
   <text x="200" y="494" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">The software performs every step.</text>
   <text x="200" y="514" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">It cannot make a single decision.</text>
-  <text x="200" y="546" font-size="10" fill="#8b857a" text-anchor="middle">Each decision needs a person with the</text>
-  <text x="200" y="561" font-size="10" fill="#8b857a" text-anchor="middle">authority to overrule a department.</text>
-  <text x="200" y="588" font-size="10" fill="#8b857a" text-anchor="middle">If that person does not exist, the project</text>
-  <text x="200" y="603" font-size="10" fill="#8b857a" text-anchor="middle">stalls here — after the licence is signed.</text>
+  <text x="200" y="546" font-size="10" fill="#6b655b" text-anchor="middle">Each decision needs a person with the</text>
+  <text x="200" y="561" font-size="10" fill="#6b655b" text-anchor="middle">authority to overrule a department.</text>
+  <text x="200" y="588" font-size="10" fill="#6b655b" text-anchor="middle">If that person does not exist, the project</text>
+  <text x="200" y="603" font-size="10" fill="#6b655b" text-anchor="middle">stalls here — after the licence is signed.</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="mdm-t mdm-d">
   <title id="mdm-t">Every mechanical step in MDM rests on a human decision</title>
@@ -112,9 +112,9 @@ those entities. It has three parts, and they are not equally hard.
   <line x1="420" y1="30" x2="420" y2="300" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <text x="600" y="268" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">Each needs authority to</text>
   <text x="600" y="286" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">overrule a department.</text>
-  <text x="400" y="322" font-size="12" fill="#8b857a" text-anchor="middle">The software performs every step and cannot make a single decision.</text>
+  <text x="400" y="322" font-size="12" fill="#6b655b" text-anchor="middle">The software performs every step and cannot make a single decision.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The pipeline is the easy half. Every box on the left waits on an answer from the right.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The pipeline is the easy half. Every box on the left waits on an answer from the right.</figcaption>
 </figure>
 
 **Matching** asks whether two records refer to the same real-world thing.

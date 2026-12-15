@@ -10,7 +10,12 @@ baseurl: ""
 lang: en
 
 # Author / publisher is the publication itself — no personal name.
-author: "dataarchitect.studio"
+author:
+  # An Organization, not a Person: the site is deliberately pseudonymous, and a
+  # Person named after a domain reads as a markup error to search engines.
+  type: Organization
+  name: "dataarchitect.studio"
+  url: "https://dataarchitect.studio/about/"
 
 # --- Build -------------------------------------------------------------------
 permalink: /essays/:title/

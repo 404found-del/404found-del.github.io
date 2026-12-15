@@ -98,7 +98,7 @@ That's the trend Google Trends is picking up, and it's worth understanding why.
   <line x1="20" y1="180" x2="380" y2="180" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <text x="200" y="214" font-size="12" fill="#1c1a17" text-anchor="middle" font-weight="700">After: one platform</text>
   <rect x="10" y="228" width="380" height="250" rx="8" fill="none" stroke="#1c1a17" stroke-width="1.5"/>
-  <text x="200" y="250" font-size="10" fill="#8b857a" text-anchor="middle">one governance layer</text>
+  <text x="200" y="250" font-size="10" fill="#6b655b" text-anchor="middle">one governance layer</text>
   <rect x="30" y="266" width="150" height="70" rx="6" fill="#c8472b"/>
   <text x="105" y="294" font-size="12" fill="#f6f3ec" text-anchor="middle" font-weight="700">lakebase</text>
   <text x="105" y="314" font-size="10" fill="#f6f3ec" text-anchor="middle">Postgres · rows</text>
@@ -111,10 +111,10 @@ That's the trend Google Trends is picking up, and it's worth understanding why.
   <text x="200" y="386" font-size="10" fill="#a4391f" text-anchor="middle">the platform runs the plumbing</text>
   <rect x="30" y="406" width="340" height="44" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5"/>
   <text x="200" y="426" font-size="10" fill="#56514a" text-anchor="middle">object storage underneath both</text>
-  <text x="200" y="442" font-size="10" fill="#8b857a" text-anchor="middle">compute separated from storage</text>
-  <text x="200" y="524" font-size="10" fill="#8b857a" text-anchor="middle">the workloads stay separate:</text>
-  <text x="200" y="542" font-size="10" fill="#8b857a" text-anchor="middle">rows for apps, columns for analytics</text>
-  <text x="200" y="566" font-size="10" fill="#8b857a" text-anchor="middle">what moves is who operates the copy</text>
+  <text x="200" y="442" font-size="10" fill="#6b655b" text-anchor="middle">compute separated from storage</text>
+  <text x="200" y="524" font-size="10" fill="#6b655b" text-anchor="middle">the workloads stay separate:</text>
+  <text x="200" y="542" font-size="10" fill="#6b655b" text-anchor="middle">rows for apps, columns for analytics</text>
+  <text x="200" y="566" font-size="10" fill="#6b655b" text-anchor="middle">what moves is who operates the copy</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="lb-t lb-d">
   <title id="lb-t">What a lakebase changes: the pipeline, not the workloads</title>
@@ -134,7 +134,7 @@ That's the trend Google Trends is picking up, and it's worth understanding why.
   <line x1="400" y1="40" x2="400" y2="300" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <text x="610" y="26" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">After: one platform</text>
   <rect x="430" y="40" width="360" height="250" rx="8" fill="none" stroke="#1c1a17" stroke-width="1.5"/>
-  <text x="610" y="62" font-size="11" fill="#8b857a" text-anchor="middle">one governance layer</text>
+  <text x="610" y="62" font-size="11" fill="#6b655b" text-anchor="middle">one governance layer</text>
   <rect x="450" y="78" width="140" height="74" rx="6" fill="#c8472b"/>
   <text x="520" y="108" font-size="13" fill="#f6f3ec" text-anchor="middle" font-weight="700">lakebase</text>
   <text x="520" y="130" font-size="11" fill="#f6f3ec" text-anchor="middle">Postgres · rows</text>
@@ -147,10 +147,10 @@ That's the trend Google Trends is picking up, and it's worth understanding why.
   <text x="610" y="198" font-size="11" fill="#a4391f" text-anchor="middle">the platform runs the plumbing</text>
   <rect x="450" y="222" width="320" height="50" rx="6" fill="#f6f3ec" stroke="#ddd6c8" stroke-width="1.5"/>
   <text x="610" y="244" font-size="11" fill="#56514a" text-anchor="middle">object storage underneath both</text>
-  <text x="610" y="262" font-size="10" fill="#8b857a" text-anchor="middle">compute separated from storage</text>
-  <text x="400" y="332" font-size="12" fill="#8b857a" text-anchor="middle">the workloads stay separate; what moves inside the platform is the copy between them</text>
+  <text x="610" y="262" font-size="10" fill="#6b655b" text-anchor="middle">compute separated from storage</text>
+  <text x="400" y="332" font-size="12" fill="#6b655b" text-anchor="middle">the workloads stay separate; what moves inside the platform is the copy between them</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">A lakebase doesn't merge transactions and analytics into one engine. It moves the pipeline between them into the platform.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">A lakebase doesn't merge transactions and analytics into one engine. It moves the pipeline between them into the platform.</figcaption>
 </figure>
 
 ## What actually changes

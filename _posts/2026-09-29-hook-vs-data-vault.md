@@ -111,7 +111,7 @@ model, handled by qualification rather than by substitution.
   <rect x="40" y="246" width="320" height="26" rx="4" fill="#1c1a17"/>
   <text x="200" y="264" font-size="11" fill="#f6f3ec" text-anchor="middle">source tables</text>
   <line x1="200" y1="272" x2="200" y2="298" stroke="#cabfac" stroke-width="2"/>
-  <text x="252" y="290" font-size="10" fill="#8b857a">wrap in a view</text>
+  <text x="252" y="290" font-size="10" fill="#6b655b">wrap in a view</text>
   <rect x="40" y="298" width="320" height="56" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="200" y="320" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">bag (a view over the source)</text>
   <text x="200" y="340" font-size="10" fill="#56514a" text-anchor="middle">same columns + qualified business keys</text>
@@ -123,10 +123,10 @@ model, handled by qualification rather than by substitution.
   <text x="200" y="448" font-size="10" fill="#a4391f" text-anchor="middle">modelling deferred to consumption</text>
   <line x1="20" y1="476" x2="380" y2="476" stroke="#ddd6c8" stroke-width="1"/>
   <text x="200" y="504" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">The trade</text>
-  <text x="200" y="526" font-size="10" fill="#8b857a" text-anchor="middle">Data Vault pays up front and delivers</text>
-  <text x="200" y="542" font-size="10" fill="#8b857a" text-anchor="middle">a queryable integrated model.</text>
-  <text x="200" y="566" font-size="10" fill="#8b857a" text-anchor="middle">HOOK pays later and delivers</text>
-  <text x="200" y="582" font-size="10" fill="#8b857a" text-anchor="middle">annotated source data.</text>
+  <text x="200" y="526" font-size="10" fill="#6b655b" text-anchor="middle">Data Vault pays up front and delivers</text>
+  <text x="200" y="542" font-size="10" fill="#6b655b" text-anchor="middle">a queryable integrated model.</text>
+  <text x="200" y="566" font-size="10" fill="#6b655b" text-anchor="middle">HOOK pays later and delivers</text>
+  <text x="200" y="582" font-size="10" fill="#6b655b" text-anchor="middle">annotated source data.</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="hvd-t hvd-d">
   <title id="hvd-t">Data Vault restructures; HOOK annotates</title>
@@ -149,7 +149,7 @@ model, handled by qualification rather than by substitution.
   <rect x="450" y="40" width="300" height="28" rx="4" fill="#1c1a17"/>
   <text x="600" y="59" font-size="11" fill="#f6f3ec" text-anchor="middle">source tables</text>
   <line x1="600" y1="68" x2="600" y2="98" stroke="#cabfac" stroke-width="2"/>
-  <text x="652" y="88" font-size="11" fill="#8b857a">wrap in a view</text>
+  <text x="652" y="88" font-size="11" fill="#6b655b">wrap in a view</text>
   <rect x="450" y="98" width="300" height="52" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="600" y="120" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">bag (a view over the source)</text>
   <text x="600" y="140" font-size="10" fill="#56514a" text-anchor="middle">same columns + qualified business keys</text>
@@ -160,10 +160,10 @@ model, handled by qualification rather than by substitution.
   <text x="600" y="222" font-size="11" fill="#56514a" text-anchor="middle">source structure untouched</text>
   <text x="600" y="244" font-size="11" fill="#a4391f" text-anchor="middle">modelling deferred to consumption</text>
   <line x1="40" y1="272" x2="760" y2="272" stroke="#ddd6c8" stroke-width="1"/>
-  <text x="400" y="300" font-size="12" fill="#8b857a" text-anchor="middle">Data Vault pays up front and delivers a queryable integrated model.</text>
-  <text x="400" y="320" font-size="12" fill="#8b857a" text-anchor="middle">HOOK pays later and delivers annotated source data.</text>
+  <text x="400" y="300" font-size="12" fill="#6b655b" text-anchor="middle">Data Vault pays up front and delivers a queryable integrated model.</text>
+  <text x="400" y="320" font-size="12" fill="#6b655b" text-anchor="middle">HOOK pays later and delivers annotated source data.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">The same integration idea, on opposite sides of the load. One restructures; the other annotates.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">The same integration idea, on opposite sides of the load. One restructures; the other annotates.</figcaption>
 </figure>
 
 [Data Vault](/patterns/data-vault/) restructures. Source data is decomposed into

@@ -89,28 +89,28 @@ statement about which features you get without the platform.
   <desc id="pvu-md">Four layers compared for Apache Polaris and Unity Catalog. Project governance: Polaris is an Apache top-level project; Unity Catalog is steered by Databricks with an open-source core. Wire protocol: both speak the Iceberg REST API. Row and column rules: Polaris leaves them to the engine; Unity enforces them for outside engines only in the managed product. What a managed service adds: for Polaris, operations only; for Unity, lineage, attribute-based access control and maintenance. Polaris is open all the way down and thin; Unity is open at the wire and deep behind it.</desc>
   <text x="105" y="26" font-size="12" fill="#1c1a17" text-anchor="middle" font-weight="700">Polaris</text>
   <text x="295" y="26" font-size="12" fill="#1c1a17" text-anchor="middle" font-weight="700">Unity Catalog</text>
-  <text x="200" y="56" font-size="10" fill="#8b857a" text-anchor="middle">WHO GOVERNS THE PROJECT</text>
+  <text x="200" y="56" font-size="10" fill="#6b655b" text-anchor="middle">WHO GOVERNS THE PROJECT</text>
   <rect x="14" y="66" width="182" height="54" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="105" y="89" font-size="11" fill="#1c1a17" text-anchor="middle">Apache TLP</text>
   <text x="105" y="107" font-size="10" fill="#56514a" text-anchor="middle">multi-vendor, Feb 2026</text>
   <rect x="204" y="66" width="182" height="54" rx="6" fill="#c8472b"/>
   <text x="295" y="89" font-size="11" fill="#f6f3ec" text-anchor="middle">Databricks-steered</text>
   <text x="295" y="107" font-size="10" fill="#f6f3ec" text-anchor="middle">Apache 2.0 core, LF sandbox</text>
-  <text x="200" y="152" font-size="10" fill="#8b857a" text-anchor="middle">WHAT THE WIRE SPEAKS</text>
+  <text x="200" y="152" font-size="10" fill="#6b655b" text-anchor="middle">WHAT THE WIRE SPEAKS</text>
   <rect x="14" y="162" width="182" height="54" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="105" y="185" font-size="11" fill="#1c1a17" text-anchor="middle">Iceberg REST</text>
   <text x="105" y="203" font-size="10" fill="#56514a" text-anchor="middle">+ credential vending</text>
   <rect x="204" y="162" width="182" height="54" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="295" y="185" font-size="11" fill="#1c1a17" text-anchor="middle">Iceberg REST</text>
   <text x="295" y="203" font-size="10" fill="#56514a" text-anchor="middle">+ UC Delta API</text>
-  <text x="200" y="248" font-size="10" fill="#8b857a" text-anchor="middle">ROW / COLUMN RULES, OUTSIDE ENGINES</text>
+  <text x="200" y="248" font-size="10" fill="#6b655b" text-anchor="middle">ROW / COLUMN RULES, OUTSIDE ENGINES</text>
   <rect x="14" y="258" width="182" height="54" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="105" y="281" font-size="11" fill="#1c1a17" text-anchor="middle">left to the engine</text>
   <text x="105" y="299" font-size="10" fill="#56514a" text-anchor="middle">RBAC stops at the table</text>
   <rect x="204" y="258" width="182" height="54" rx="6" fill="#c8472b"/>
   <text x="295" y="281" font-size="11" fill="#f6f3ec" text-anchor="middle">enforced server-side</text>
   <text x="295" y="299" font-size="10" fill="#f6f3ec" text-anchor="middle">managed only, billed</text>
-  <text x="200" y="344" font-size="10" fill="#8b857a" text-anchor="middle">WHAT A MANAGED SERVICE ADDS</text>
+  <text x="200" y="344" font-size="10" fill="#6b655b" text-anchor="middle">WHAT A MANAGED SERVICE ADDS</text>
   <rect x="14" y="354" width="182" height="54" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="105" y="377" font-size="11" fill="#1c1a17" text-anchor="middle">operations</text>
   <text x="105" y="395" font-size="10" fill="#56514a" text-anchor="middle">same features as OSS</text>
@@ -121,8 +121,8 @@ statement about which features you get without the platform.
   <text x="34" y="451" font-size="10" fill="#56514a">open: same for everyone who runs it</text>
   <rect x="14" y="462" width="12" height="12" fill="#c8472b"/>
   <text x="34" y="473" font-size="10" fill="#56514a">held by one vendor's platform</text>
-  <text x="200" y="512" font-size="10" fill="#8b857a" text-anchor="middle">Polaris: open all the way down, and thin.</text>
-  <text x="200" y="530" font-size="10" fill="#8b857a" text-anchor="middle">Unity: open at the wire, deep behind it.</text>
+  <text x="200" y="512" font-size="10" fill="#6b655b" text-anchor="middle">Polaris: open all the way down, and thin.</text>
+  <text x="200" y="530" font-size="10" fill="#6b655b" text-anchor="middle">Unity: open at the wire, deep behind it.</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="pvu-t pvu-d">
   <title id="pvu-t">Where openness stops in Polaris and in Unity Catalog</title>
@@ -165,9 +165,9 @@ statement about which features you get without the platform.
   <text x="224" y="349" font-size="10" fill="#56514a">open: the same for everyone who runs it</text>
   <rect x="505" y="338" width="12" height="12" fill="#c8472b"/>
   <text x="524" y="349" font-size="10" fill="#56514a">held by one vendor's platform</text>
-  <text x="400" y="374" font-size="11" fill="#8b857a" text-anchor="middle">Polaris is open all the way down, and thin. Unity is open at the wire, and deep behind it.</text>
+  <text x="400" y="374" font-size="11" fill="#6b655b" text-anchor="middle">Polaris is open all the way down, and thin. Unity is open at the wire, and deep behind it.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Equal at the wire. Polaris wins on who governs the project; Unity wins on depth, and the depth is where its openness stops.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Equal at the wire. Polaris wins on who governs the project; Unity wins on depth, and the depth is where its openness stops.</figcaption>
 </figure>
 
 ## The format question decides more than the openness question

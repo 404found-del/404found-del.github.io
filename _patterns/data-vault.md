@@ -60,9 +60,9 @@ built on top).
   <text x="655" y="245" font-size="12" fill="#1c1a17" text-anchor="middle">sat_order_status</text>
   <text x="655" y="264" font-size="11" fill="#56514a" text-anchor="middle">attributes + history</text>
   <line x1="655" y1="180" x2="655" y2="220" stroke="#ddd6c8" stroke-width="2"/>
-  <text x="400" y="60" font-size="12" fill="#8b857a" text-anchor="middle">hubs = keys · links = relationships · satellites = descriptive history</text>
+  <text x="400" y="60" font-size="12" fill="#6b655b" text-anchor="middle">hubs = keys · links = relationships · satellites = descriptive history</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Hubs hold keys, links hold relationships, satellites hold descriptive history — so sources can change shape without breaking the model.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Hubs hold keys, links hold relationships, satellites hold descriptive history — so sources can change shape without breaking the model.</figcaption>
 </figure>
 
 New sources or attributes mean *adding* tables — a new satellite, a new link —

@@ -96,9 +96,9 @@ even on eventually-consistent object storage.
   <text x="200" y="42" font-size="14" fill="#f6f3ec" text-anchor="middle" font-weight="700">Iceberg — table format</text>
   <text x="200" y="62" font-size="10" fill="#f6f3ec" text-anchor="middle">catalog → metadata → snapshot</text>
   <text x="200" y="78" font-size="10" fill="#f6f3ec" text-anchor="middle">→ file list</text>
-  <text x="200" y="108" font-size="10" fill="#8b857a" text-anchor="middle">ACID · schema evolution · time travel</text>
+  <text x="200" y="108" font-size="10" fill="#6b655b" text-anchor="middle">ACID · schema evolution · time travel</text>
   <line x1="200" y1="118" x2="200" y2="146" stroke="#cabfac" stroke-width="2"/>
-  <text x="248" y="138" font-size="10" fill="#8b857a">manages ↓</text>
+  <text x="248" y="138" font-size="10" fill="#6b655b">manages ↓</text>
   <rect x="20" y="150" width="360" height="52" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="200" y="173" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">part-001.parquet</text>
   <text x="200" y="192" font-size="10" fill="#56514a" text-anchor="middle">columnar bytes</text>
@@ -110,10 +110,10 @@ even on eventually-consistent object storage.
   <text x="200" y="316" font-size="10" fill="#56514a" text-anchor="middle">columnar bytes</text>
   <text x="200" y="352" font-size="10" fill="#1c1a17" text-anchor="middle">Parquet — file format: each box is one</text>
   <text x="200" y="368" font-size="10" fill="#1c1a17" text-anchor="middle">self-contained columnar file</text>
-  <text x="200" y="400" font-size="10" fill="#8b857a" text-anchor="middle">the files store the data; Iceberg decides</text>
-  <text x="200" y="416" font-size="10" fill="#8b857a" text-anchor="middle">which of them <tspan font-style="italic">are</tspan> the table, right now</text>
-  <text x="200" y="444" font-size="10" fill="#8b857a" text-anchor="middle">swap the pointer at the top and the</text>
-  <text x="200" y="460" font-size="10" fill="#8b857a" text-anchor="middle">whole table changes atomically</text>
+  <text x="200" y="400" font-size="10" fill="#6b655b" text-anchor="middle">the files store the data; Iceberg decides</text>
+  <text x="200" y="416" font-size="10" fill="#6b655b" text-anchor="middle">which of them <tspan font-style="italic">are</tspan> the table, right now</text>
+  <text x="200" y="444" font-size="10" fill="#6b655b" text-anchor="middle">swap the pointer at the top and the</text>
+  <text x="200" y="460" font-size="10" fill="#6b655b" text-anchor="middle">whole table changes atomically</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="apache-iceberg-vs-parquet-t apache-iceberg-vs-parquet-d">
   <title id="apache-iceberg-vs-parquet-t">Iceberg and Parquet occupy different layers</title>
@@ -121,9 +121,9 @@ even on eventually-consistent object storage.
   <rect x="250" y="16" width="300" height="60" rx="6" fill="#c8472b"/>
   <text x="400" y="42" font-size="14" fill="#f6f3ec" text-anchor="middle" font-weight="700">Iceberg — table format</text>
   <text x="400" y="62" font-size="11" fill="#f6f3ec" text-anchor="middle">catalog → metadata → snapshot → file list</text>
-  <text x="600" y="100" font-size="11" fill="#8b857a">ACID · schema evolution · time travel</text>
+  <text x="600" y="100" font-size="11" fill="#6b655b">ACID · schema evolution · time travel</text>
   <line x1="400" y1="76" x2="400" y2="120" stroke="#cabfac" stroke-width="2"/>
-  <text x="430" y="112" font-size="11" fill="#8b857a">manages ↓</text>
+  <text x="430" y="112" font-size="11" fill="#6b655b">manages ↓</text>
   <rect x="120" y="120" width="180" height="70" rx="6" fill="#f6f3ec" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="210" y="150" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">part-001.parquet</text>
   <text x="210" y="172" font-size="10" fill="#56514a" text-anchor="middle">columnar bytes</text>
@@ -134,10 +134,10 @@ even on eventually-consistent object storage.
   <text x="590" y="150" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">part-003.parquet</text>
   <text x="590" y="172" font-size="10" fill="#56514a" text-anchor="middle">columnar bytes</text>
   <text x="400" y="230" font-size="12" fill="#1c1a17" text-anchor="middle">Parquet — file format: each box is one self-contained columnar file</text>
-  <text x="400" y="270" font-size="12" fill="#8b857a" text-anchor="middle">the files store the data; Iceberg decides which of them <tspan font-style="italic">are</tspan> the table, right now</text>
-  <text x="400" y="292" font-size="12" fill="#8b857a" text-anchor="middle">swap the pointer at the top and the whole table changes atomically</text>
+  <text x="400" y="270" font-size="12" fill="#6b655b" text-anchor="middle">the files store the data; Iceberg decides which of them <tspan font-style="italic">are</tspan> the table, right now</text>
+  <text x="400" y="292" font-size="12" fill="#6b655b" text-anchor="middle">swap the pointer at the top and the whole table changes atomically</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Two layers, not two choices: Parquet holds the bytes, Iceberg holds the truth about which bytes count.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Two layers, not two choices: Parquet holds the bytes, Iceberg holds the truth about which bytes count.</figcaption>
 </figure>
 
 Because the data files stay immutable Parquet, everything Iceberg adds is

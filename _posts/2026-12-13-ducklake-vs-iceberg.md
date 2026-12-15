@@ -5,6 +5,11 @@ topic: "Engineering"
 description: "Same Parquet, same bytes on disk. After 500 small commits Iceberg carried 1,501 metadata files and 10x slower commits; DuckLake kept two. Measured."
 date: 2026-12-13 10:00:00 +0530
 last_modified_at: 2026-12-13
+benchmark:
+  script: "ducklake-vs-iceberg-benchmark.py"
+  results: "results-ducklake-vs-iceberg-2026-12-13.json"
+  setup: "DuckLake 1.0 via DuckDB 1.5.5 · pyiceberg 0.12.0 · local disk"
+  run: "December 13, 2026"
 faq:
   - q: "What is the difference between DuckLake and Apache Iceberg?"
     a: "Both store table data as Parquet files on object storage. The difference is the metadata. Iceberg writes it as files next to the data: every commit adds a new metadata.json, a manifest list and a manifest. DuckLake keeps all metadata as rows in a SQL database — SQLite, PostgreSQL or DuckDB — so a commit is a database transaction rather than a set of new files. Measured on identical data, the Parquet files were the same size; the metadata was not."
@@ -124,7 +129,7 @@ This is the experiment the design argument is actually about.
   <text x="155" y="268" font-size="10" fill="#56514a" text-anchor="middle">inlined</text>
   <text x="235" y="268" font-size="10" fill="#56514a" text-anchor="middle">Iceberg</text>
   <text x="315" y="268" font-size="10" fill="#56514a" text-anchor="middle">tuned</text>
-  <text x="200" y="292" font-size="10" fill="#8b857a" text-anchor="middle">Iceberg: 3 metadata files per commit</text>
+  <text x="200" y="292" font-size="10" fill="#6b655b" text-anchor="middle">Iceberg: 3 metadata files per commit</text>
   <text x="200" y="336" font-size="12" fill="#1c1a17" text-anchor="middle" font-weight="700">Median commit time</text>
   <line x1="30" y1="560" x2="370" y2="560" stroke="#1c1a17" stroke-width="1.5"/>
   <rect x="60" y="551" width="50" height="9" fill="#8b857a"/>
@@ -137,8 +142,8 @@ This is the experiment the design argument is actually about.
   <text x="315" y="352" font-size="11" fill="#a4391f" text-anchor="middle">370.8 ms</text>
   <text x="115" y="578" font-size="10" fill="#56514a" text-anchor="middle">DuckLake</text>
   <text x="285" y="578" font-size="10" fill="#56514a" text-anchor="middle">Iceberg</text>
-  <text x="200" y="606" font-size="10" fill="#8b857a" text-anchor="middle">left bar: ~commit 10 · right: commits 251–500</text>
-  <text x="200" y="626" font-size="10" fill="#8b857a" text-anchor="middle">flat vs 10.7x slower</text>
+  <text x="200" y="606" font-size="10" fill="#6b655b" text-anchor="middle">left bar: ~commit 10 · right: commits 251–500</text>
+  <text x="200" y="626" font-size="10" fill="#6b655b" text-anchor="middle">flat vs 10.7x slower</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="dli-t dli-d">
   <title id="dli-t">Files on disk and commit latency after 500 small commits</title>
@@ -157,7 +162,7 @@ This is the experiment the design argument is actually about.
   <text x="165" y="288" font-size="11" fill="#56514a" text-anchor="middle">inlined</text>
   <text x="245" y="288" font-size="11" fill="#56514a" text-anchor="middle">Iceberg</text>
   <text x="325" y="288" font-size="11" fill="#56514a" text-anchor="middle">tuned</text>
-  <text x="210" y="312" font-size="11" fill="#8b857a" text-anchor="middle">Iceberg: 3 metadata files per commit</text>
+  <text x="210" y="312" font-size="11" fill="#6b655b" text-anchor="middle">Iceberg: 3 metadata files per commit</text>
   <line x1="400" y1="40" x2="400" y2="320" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
   <text x="600" y="26" font-size="13" fill="#1c1a17" text-anchor="middle" font-weight="700">Median commit time</text>
   <line x1="430" y1="270" x2="770" y2="270" stroke="#1c1a17" stroke-width="1.5"/>
@@ -171,10 +176,10 @@ This is the experiment the design argument is actually about.
   <text x="725" y="62" font-size="12" fill="#a4391f" text-anchor="middle">370.8 ms</text>
   <text x="515" y="288" font-size="11" fill="#56514a" text-anchor="middle">DuckLake</text>
   <text x="695" y="288" font-size="11" fill="#56514a" text-anchor="middle">Iceberg</text>
-  <text x="600" y="312" font-size="11" fill="#8b857a" text-anchor="middle">left bar: around commit 10 · right: commits 251–500</text>
-  <text x="400" y="348" font-size="12" fill="#8b857a" text-anchor="middle">same rows, same Parquet: the difference is entirely where each commit is recorded</text>
+  <text x="600" y="312" font-size="11" fill="#6b655b" text-anchor="middle">left bar: around commit 10 · right: commits 251–500</text>
+  <text x="400" y="348" font-size="12" fill="#6b655b" text-anchor="middle">same rows, same Parquet: the difference is entirely where each commit is recorded</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Linear scales. DuckLake's commit time stayed flat over 500 commits; pyiceberg's grew 10.7x.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Linear scales. DuckLake's commit time stayed flat over 500 commits; pyiceberg's grew 10.7x.</figcaption>
 </figure>
 
 Read the Iceberg column first. **Every commit wrote three metadata files** — a new

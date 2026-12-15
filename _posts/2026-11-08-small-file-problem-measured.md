@@ -5,6 +5,11 @@ topic: "Engineering"
 description: "Splitting the same rows across more files costs 2.6x the storage and 45x the query time. But under a hundred files it is free. Where the knee actually is."
 date: 2026-11-08 07:00:00 +0530
 last_modified_at: 2026-12-13
+benchmark:
+  script: "small-files-benchmark.py"
+  results: "results-small-files-2026-11-08.json"
+  setup: "pyarrow 25.0.0 · DuckDB 1.5.5 · 2,000,000 rows, zstd"
+  run: "November 8, 2026"
 faq:
   - q: "What is the small file problem?"
     a: "A table stored as many small files instead of fewer large ones becomes slower to query and larger on disk, even though the data is identical. Each file carries a footer and metadata that must be opened and parsed, compression works worse on smaller blocks, and the per-file fixed cost gets paid once per file regardless of how little data each one holds. Measured on 2 million rows, splitting the same data from 1 file into 5,000 cost 2.6 times the storage and made a column-pruned read 45 times slower."
@@ -56,26 +61,26 @@ into one vague warning.
   <line x1="60" y1="300" x2="380" y2="300" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="92" y="318" font-size="10" fill="#56514a" text-anchor="middle">10</text>
   <rect x="78" y="298" width="12" height="2" fill="#cabfac"/><rect x="92" y="298" width="12" height="2" fill="#c8472b"/>
-  <text x="92" y="292" font-size="10" fill="#8b857a" text-anchor="middle">no penalty</text>
+  <text x="92" y="292" font-size="10" fill="#6b655b" text-anchor="middle">no penalty</text>
   <text x="170" y="318" font-size="10" fill="#56514a" text-anchor="middle">100</text>
   <rect x="156" y="298" width="12" height="2" fill="#cabfac"/>
   <rect x="170" y="267" width="12" height="33" fill="#c8472b"/><text x="176" y="261" font-size="10" fill="#a4391f" text-anchor="middle">2.2x</text>
   <text x="248" y="318" font-size="10" fill="#56514a" text-anchor="middle">1,000</text>
-  <rect x="234" y="253" width="12" height="47" fill="#cabfac"/><text x="240" y="247" font-size="10" fill="#8b857a" text-anchor="middle">3.1x</text>
+  <rect x="234" y="253" width="12" height="47" fill="#cabfac"/><text x="240" y="247" font-size="10" fill="#6b655b" text-anchor="middle">3.1x</text>
   <rect x="248" y="193" width="12" height="107" fill="#c8472b"/><text x="254" y="187" font-size="10" fill="#a4391f" text-anchor="middle">12.9x</text>
   <text x="326" y="318" font-size="10" fill="#56514a" text-anchor="middle">5,000</text>
-  <rect x="312" y="209" width="12" height="91" fill="#cabfac"/><text x="318" y="203" font-size="10" fill="#8b857a" text-anchor="middle">8.8x</text>
+  <rect x="312" y="209" width="12" height="91" fill="#cabfac"/><text x="318" y="203" font-size="10" fill="#6b655b" text-anchor="middle">8.8x</text>
   <rect x="326" y="140" width="12" height="160" fill="#c8472b"/><text x="332" y="134" font-size="10" fill="#a4391f" text-anchor="middle">45.3x</text>
   <text x="200" y="340" font-size="10" fill="#56514a" text-anchor="middle">number of files holding the same 2,000,000 rows</text>
   <line x1="20" y1="368" x2="380" y2="368" stroke="#ddd6c8" stroke-width="1"/>
   <text x="200" y="396" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">Selective reads degrade about</text>
   <text x="200" y="414" font-size="11" fill="#1c1a17" text-anchor="middle" font-weight="700">five times faster than full scans.</text>
-  <text x="200" y="444" font-size="10" fill="#8b857a" text-anchor="middle">Column pruning is the reason to use a</text>
-  <text x="200" y="459" font-size="10" fill="#8b857a" text-anchor="middle">columnar format. Fragmentation attacks</text>
-  <text x="200" y="474" font-size="10" fill="#8b857a" text-anchor="middle">that specifically.</text>
+  <text x="200" y="444" font-size="10" fill="#6b655b" text-anchor="middle">Column pruning is the reason to use a</text>
+  <text x="200" y="459" font-size="10" fill="#6b655b" text-anchor="middle">columnar format. Fragmentation attacks</text>
+  <text x="200" y="474" font-size="10" fill="#6b655b" text-anchor="middle">that specifically.</text>
   <text x="200" y="504" font-size="10" fill="#a4391f" text-anchor="middle">Storage also rises 2.6x for identical rows.</text>
-  <text x="200" y="532" font-size="10" fill="#8b857a" text-anchor="middle">Local disk. On object storage every file is</text>
-  <text x="200" y="547" font-size="10" fill="#8b857a" text-anchor="middle">an HTTP request — treat this as a floor.</text>
+  <text x="200" y="532" font-size="10" fill="#6b655b" text-anchor="middle">Local disk. On object storage every file is</text>
+  <text x="200" y="547" font-size="10" fill="#6b655b" text-anchor="middle">an HTTP request — treat this as a floor.</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="sf-t sf-d">
   <title id="sf-t">Selective reads degrade far faster than full scans</title>
@@ -86,20 +91,20 @@ into one vague warning.
   <line x1="90" y1="250" x2="730" y2="250" stroke="#1c1a17" stroke-width="1.5"/>
   <text x="160" y="268" font-size="11" fill="#56514a" text-anchor="middle">10 files</text>
   <rect x="140" y="248" width="18" height="2" fill="#cabfac"/><rect x="162" y="248" width="18" height="2" fill="#c8472b"/>
-  <text x="160" y="240" font-size="11" fill="#8b857a" text-anchor="middle">no penalty</text>
+  <text x="160" y="240" font-size="11" fill="#6b655b" text-anchor="middle">no penalty</text>
   <text x="320" y="268" font-size="11" fill="#56514a" text-anchor="middle">100 files</text>
   <rect x="300" y="248" width="18" height="2" fill="#cabfac"/>
   <rect x="322" y="217" width="18" height="33" fill="#c8472b"/><text x="331" y="210" font-size="11" fill="#a4391f" text-anchor="middle">2.2x</text>
   <text x="480" y="268" font-size="11" fill="#56514a" text-anchor="middle">1,000 files</text>
-  <rect x="460" y="203" width="18" height="47" fill="#cabfac"/><text x="469" y="196" font-size="11" fill="#8b857a" text-anchor="middle">3.1x</text>
+  <rect x="460" y="203" width="18" height="47" fill="#cabfac"/><text x="469" y="196" font-size="11" fill="#6b655b" text-anchor="middle">3.1x</text>
   <rect x="482" y="143" width="18" height="107" fill="#c8472b"/><text x="491" y="136" font-size="11" fill="#a4391f" text-anchor="middle">12.9x</text>
   <text x="640" y="268" font-size="11" fill="#56514a" text-anchor="middle">5,000 files</text>
-  <rect x="620" y="159" width="18" height="91" fill="#cabfac"/><text x="629" y="152" font-size="11" fill="#8b857a" text-anchor="middle">8.8x</text>
+  <rect x="620" y="159" width="18" height="91" fill="#cabfac"/><text x="629" y="152" font-size="11" fill="#6b655b" text-anchor="middle">8.8x</text>
   <rect x="642" y="90" width="18" height="160" fill="#c8472b"/><text x="651" y="83" font-size="11" fill="#a4391f" text-anchor="middle">45.3x</text>
   <text x="400" y="294" font-size="12" fill="#1c1a17" text-anchor="middle" font-weight="700">Selective reads degrade about five times faster than full scans.</text>
-  <text x="400" y="316" font-size="11" fill="#8b857a" text-anchor="middle">Storage also rises 2.6x for identical rows. Local disk, so treat this as a floor.</text>
+  <text x="400" y="316" font-size="11" fill="#6b655b" text-anchor="middle">Storage also rises 2.6x for identical rows. Local disk, so treat this as a floor.</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Log scale, because a linear one would hide everything below a thousand files. Fragmentation attacks column pruning specifically.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Log scale, because a linear one would hide everything below a thousand files. Fragmentation attacks column pruning specifically.</figcaption>
 </figure>
 
 ## 1. Selective reads suffer about five times more than full scans

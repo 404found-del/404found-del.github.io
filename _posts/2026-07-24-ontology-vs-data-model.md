@@ -126,7 +126,7 @@ references when a vendor's "semantic layer" blurs the two.
   <rect x="230" y="16" width="340" height="64" rx="6" fill="#c8472b"/>
   <text x="400" y="42" font-size="14" fill="#f6f3ec" text-anchor="middle" font-weight="700">Ontology — meaning</text>
   <text x="400" y="63" font-size="11" fill="#f6f3ec" text-anchor="middle">Customer ⊑ Party · hasAccount · disjointWith Prospect</text>
-  <text x="400" y="102" font-size="11" fill="#8b857a" text-anchor="middle">one definition, application-independent, machine-reasonable</text>
+  <text x="400" y="102" font-size="11" fill="#6b655b" text-anchor="middle">one definition, application-independent, machine-reasonable</text>
   <line x1="300" y1="80" x2="150" y2="150" stroke="#cabfac" stroke-width="2"/>
   <line x1="400" y1="80" x2="400" y2="150" stroke="#cabfac" stroke-width="2"/>
   <line x1="500" y1="80" x2="650" y2="150" stroke="#cabfac" stroke-width="2"/>
@@ -140,10 +140,10 @@ references when a vendor's "semantic layer" blurs the two.
   <text x="650" y="177" font-size="12" fill="#1c1a17" text-anchor="middle" font-weight="700">app model</text>
   <text x="650" y="198" font-size="10" fill="#56514a" text-anchor="middle">users table, 3NF</text>
   <text x="400" y="256" font-size="12" fill="#1c1a17" text-anchor="middle">Data models — structure: three implementations of one meaning</text>
-  <text x="400" y="296" font-size="12" fill="#8b857a" text-anchor="middle">the ontology is what they should all agree on; the models are how each system honours it</text>
-  <text x="400" y="318" font-size="12" fill="#8b857a" text-anchor="middle">get the meaning wrong once and all three inherit the mistake</text>
+  <text x="400" y="296" font-size="12" fill="#6b655b" text-anchor="middle">the ontology is what they should all agree on; the models are how each system honours it</text>
+  <text x="400" y="318" font-size="12" fill="#6b655b" text-anchor="middle">get the meaning wrong once and all three inherit the mistake</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">One ontology, many data models: meaning above, structure below.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">One ontology, many data models: meaning above, structure below.</figcaption>
 </figure>
 
 ## What your semantic layer already is

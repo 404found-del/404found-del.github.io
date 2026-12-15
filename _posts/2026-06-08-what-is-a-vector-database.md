@@ -79,8 +79,8 @@ algorithm, because they are largely running the same one.
   <circle cx="196" cy="444" r="6" fill="#cabfac"/>
   <text x="200" y="496" font-size="10" fill="#56514a" text-anchor="middle">near in the embedding space, though</text>
   <text x="200" y="512" font-size="10" fill="#56514a" text-anchor="middle">they share almost no words</text>
-  <text x="200" y="540" font-size="10" fill="#8b857a" text-anchor="middle">a serious system needs both: the vector store</text>
-  <text x="200" y="556" font-size="10" fill="#8b857a" text-anchor="middle">for retrieval, the structured store for truth</text>
+  <text x="200" y="540" font-size="10" fill="#6b655b" text-anchor="middle">a serious system needs both: the vector store</text>
+  <text x="200" y="556" font-size="10" fill="#6b655b" text-anchor="middle">for retrieval, the structured store for truth</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="vector-db-t vector-db-d">
   <title id="vector-db-t">Search by meaning versus search by value</title>
@@ -109,9 +109,9 @@ algorithm, because they are largely running the same one.
   <circle cx="574" cy="120" r="34" fill="none" stroke="#c8472b" stroke-width="1.4" stroke-dasharray="3 3"/>
   <text x="590" y="252" font-size="10" fill="#56514a" text-anchor="middle">near in the embedding space, though they share almost no words</text>
   <line x1="380" y1="44" x2="380" y2="256" stroke="#ddd6c8" stroke-width="1.5" stroke-dasharray="4 4"/>
-  <text x="400" y="292" font-size="12" fill="#8b857a" text-anchor="middle">a serious system needs both: the vector store for retrieval, the structured store for truth</text>
+  <text x="400" y="292" font-size="12" fill="#6b655b" text-anchor="middle">a serious system needs both: the vector store for retrieval, the structured store for truth</text>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#8b857a;margin-top:0.6rem;">Exact match asks what equals this; vector search asks what sits nearest to it in meaning.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#6b655b;margin-top:0.6rem;">Exact match asks what equals this; vector search asks what sits nearest to it in meaning.</figcaption>
 </figure>
 
 ## What it's actually for

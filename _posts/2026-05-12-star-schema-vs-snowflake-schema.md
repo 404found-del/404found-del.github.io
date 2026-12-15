@@ -49,7 +49,7 @@ from.
 <svg class="dia-mob" viewBox="0 0 400 590" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="sss-mt sss-md">
   <title id="sss-mt">Star schema versus snowflake schema</title>
   <desc id="sss-md">Two layouts, one above the other. In the star, shown first, dimension tables attach directly to the central fact table, one hop away. In the snowflake below, the product dimension is normalized into further sub-tables for category and brand, adding hops.</desc>
-  <text x="200" y="24" text-anchor="middle" font-size="15" fill="#c8472b" font-weight="600" letter-spacing="2">STAR</text>
+  <text x="200" y="24" text-anchor="middle" font-size="15" fill="#a4391f" font-weight="600" letter-spacing="2">STAR</text>
   <g stroke="#cabfac" stroke-width="1.5">
     <line x1="200" y1="138" x2="200" y2="94"/>
     <line x1="200" y1="182" x2="200" y2="216"/>
@@ -64,7 +64,7 @@ from.
     <rect x="296" y="142" width="100" height="36" rx="4" fill="#fdfcf9" stroke="#cabfac"/><text x="346" y="164" text-anchor="middle" font-size="11">dim_product</text>
   </g>
   <line x1="20" y1="278" x2="380" y2="278" stroke="#ddd6c8" stroke-width="1" stroke-dasharray="4 5"/>
-  <text x="200" y="326" text-anchor="middle" font-size="15" fill="#c8472b" font-weight="600" letter-spacing="2">SNOWFLAKE</text>
+  <text x="200" y="326" text-anchor="middle" font-size="15" fill="#a4391f" font-weight="600" letter-spacing="2">SNOWFLAKE</text>
   <g stroke="#cabfac" stroke-width="1.5">
     <line x1="200" y1="440" x2="200" y2="396"/>
     <line x1="200" y1="484" x2="200" y2="518"/>
@@ -82,13 +82,13 @@ from.
     <rect x="302" y="496" width="88" height="28" rx="4" fill="#f0ece2" stroke="#cabfac"/><text x="346" y="514" text-anchor="middle" font-size="10">category</text>
     <rect x="302" y="532" width="88" height="28" rx="4" fill="#f0ece2" stroke="#cabfac"/><text x="346" y="550" text-anchor="middle" font-size="10">brand</text>
   </g>
-  <text x="200" y="580" text-anchor="middle" font-size="10" fill="#8b857a">product normalizes into sub-tables — extra hops</text>
+  <text x="200" y="580" text-anchor="middle" font-size="10" fill="#6b655b">product normalizes into sub-tables — extra hops</text>
 </svg>
 <svg class="dia-desk" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:'IBM Plex Mono',ui-monospace,monospace;" role="img" aria-labelledby="star-schema-vs-snowflake-schema-t star-schema-vs-snowflake-schema-d">
   <title id="star-schema-vs-snowflake-schema-t">Star schema versus snowflake schema</title>
   <desc id="star-schema-vs-snowflake-schema-d">Two layouts side by side. In the star, dimension tables attach directly to the central fact table, one hop away. In the snowflake, the product dimension is normalized into further sub-tables, adding hops.</desc>
-  <text x="195" y="28" text-anchor="middle" font-size="15" fill="#c8472b" font-weight="600" letter-spacing="2">STAR</text>
-  <text x="600" y="28" text-anchor="middle" font-size="15" fill="#c8472b" font-weight="600" letter-spacing="2">SNOWFLAKE</text>
+  <text x="195" y="28" text-anchor="middle" font-size="15" fill="#a4391f" font-weight="600" letter-spacing="2">STAR</text>
+  <text x="600" y="28" text-anchor="middle" font-size="15" fill="#a4391f" font-weight="600" letter-spacing="2">SNOWFLAKE</text>
   <line x1="400" y1="44" x2="400" y2="340" stroke="#ddd6c8" stroke-width="1" stroke-dasharray="4 5"/>
   <!-- STAR lines -->
   <g stroke="#cabfac" stroke-width="1.5">
@@ -125,7 +125,7 @@ from.
     <rect x="732" y="238" width="62" height="30" rx="4" fill="#f0ece2" stroke="#cabfac"/><text x="763" y="257" text-anchor="middle" font-size="10.5">brand</text>
   </g>
 </svg>
-<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#8b857a;margin-top:0.5rem;">In a star, dimensions sit directly on the fact. In a snowflake, a dimension (here, product) is normalized into further sub-tables.</figcaption>
+<figcaption style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#6b655b;margin-top:0.5rem;">In a star, dimensions sit directly on the fact. In a snowflake, a dimension (here, product) is normalized into further sub-tables.</figcaption>
 </figure>
 
 If you understand [why dimensional models split measurements from
