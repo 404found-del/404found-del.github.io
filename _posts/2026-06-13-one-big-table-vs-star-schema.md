@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Modeling"
 description: "One Big Table denormalizes everything into one wide table; the star schema keeps facts and dimensions apart. What each costs, and why the answer is usually both."
 date: 2026-06-13
-last_modified_at: 2026-07-26
+last_modified_at: 2026-12-24
 faq:
+  - q: "Is a relational database normally one big table?"
+    a: "No. A relational database normally splits data into many normalized tables linked by keys, so each fact is stored once and updates stay consistent. One big table is a deliberate analytics pattern: a wide, denormalized table built from those normalized sources so that reads are fast and simple. It is a derived output for analysis, not how a source system stores its data."
   - q: "What is One Big Table (OBT)?"
     a: "A modeling approach that flattens facts and all their related dimensions into a single wide, denormalized table — so a query needs no joins. It trades storage and some flexibility for query simplicity and speed, and is popular for feeding specific dashboards on columnar warehouses."
   - q: "Is OBT better than a star schema?"

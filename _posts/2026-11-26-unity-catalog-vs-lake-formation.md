@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Governance"
 description: "Lake Formation isn't a catalog; it's permissions on top of Glue. Compare Unity Catalog with Glue plus Lake Formation, and see where fine-grained control stops."
 date: 2026-11-26 08:00:00 +0530
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-24
 faq:
+  - q: "How do I replace Lake Formation LF-Tags with Unity Catalog governed tags?"
+    a: "Map them by hand, because there is no automatic translation. Recreate each LF-Tag key and its allowed values as a governed tag with a tag policy at the Unity Catalog account level, and apply it to the same catalogs, schemas, tables and columns. Replace each LF-Tag grant with Unity Catalog grants for table access, plus an attribute-based access control policy that keys off the governed tag for row filters or column masks. Lake Formation data cell filters become row filters plus column masks. Run both systems side by side and compare what each principal can see before turning Lake Formation permissions off."
   - q: "What is the difference between Unity Catalog and AWS Lake Formation?"
     a: "Lake Formation is a permissions and sharing layer that sits on top of the AWS Glue Data Catalog; it does not hold table metadata itself. Unity Catalog is both the catalog and the governance layer in one. So the fair comparison is Unity Catalog against Glue Data Catalog plus Lake Formation. Both offer tag-based policies, row- and column-level controls, cross-account sharing and audit. Unity Catalog adds automatic lineage and governs files, functions and ML models as well as tables; Lake Formation is free and native to every AWS analytics service."
   - q: "Does Lake Formation enforce row and column security for every engine?"

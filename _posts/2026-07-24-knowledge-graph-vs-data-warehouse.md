@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "A warehouse answers how much; a knowledge graph answers how things connect. They're different query shapes, not rivals — and most serious estates end up with both."
 date: 2026-07-24 11:00:00 +0530
-last_modified_at: 2026-08-29
+last_modified_at: 2026-12-24
 faq:
+  - q: "Should I use a knowledge graph or a data warehouse for revenue intelligence?"
+    a: "Both, for different questions. Revenue numbers such as pipeline, bookings and forecast against actuals are aggregations over large fact tables, which a warehouse does well and a graph does poorly. The relationships behind revenue, such as which people at an account are involved in a deal, who reports to whom, and which partner influenced it, are traversals, which a graph does well. The usual design keeps the metrics in the warehouse and holds account and contact relationships in a graph or graph-shaped tables, joined on shared account IDs."
   - q: "What is the difference between a knowledge graph and a data warehouse?"
     a: "A data warehouse stores modelled, mostly tabular data optimized for aggregation — sum, group, filter across millions of rows. A knowledge graph stores entities and the relationships between them, optimized for traversal — following connections several hops out. The warehouse answers 'how much, by what'; the graph answers 'what connects to what, and how.'"
   - q: "Does a knowledge graph replace a data warehouse?"

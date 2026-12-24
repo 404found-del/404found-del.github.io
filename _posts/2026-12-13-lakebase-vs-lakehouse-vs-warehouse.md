@@ -4,8 +4,12 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "A lakebase is a transactional Postgres database on lake storage, not a new kind of warehouse. What it's for, what it replaces, and what it doesn't."
 date: 2026-12-13 12:00:00 +0530
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-24
 faq:
+  - q: "Is a lakebase worth it if you don't use a lakehouse?"
+    a: "Mostly not. Without the lakehouse, Databricks Lakebase is a managed, autoscaling Postgres with branching and scale-to-zero, which is useful but comparable to other serverless Postgres services, including Neon, which runs the same technology. The reason to choose a lakebase over those is the integration: synced tables, changes landing as Delta tables and shared Unity Catalog governance. If nothing on the analytics side will use that, judge it purely as a Postgres service, on price, latency and operations."
+  - q: "Should I use Lakebase or Lakehouse//RT for real-time analytics?"
+    a: "Lakehouse//RT. Databricks positions Lakebase for transactional work, meaning single-row reads and writes by key, and Lakehouse//RT, a real-time mode of its lakehouse SQL engine, for analytical queries that need sub-second responses or thousands of concurrent users. A dashboard that aggregates belongs on Lakehouse//RT even when it is called real-time; an application reading one customer's record belongs on Lakebase."
   - q: "What is a lakebase?"
     a: "A lakebase is a transactional (OLTP) database — in practice, managed Postgres — whose storage is separated from compute and integrated with a lakehouse platform, so application data and analytical data share governance and can move between them without a hand-built pipeline. Databricks introduced the term with Lakebase, built on technology from Neon, which it acquired in 2025. It is a database for applications, not a warehouse."
   - q: "What is the difference between a lakebase and a lakehouse?"

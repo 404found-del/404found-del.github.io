@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Engineering"
 description: "An idempotent pipeline gives the same result whether it runs once or five times. The concrete patterns: partition overwrite, merge on keys, delete-insert."
 date: 2026-05-29
-last_modified_at: 2026-07-26
+last_modified_at: 2026-12-24
 faq:
+  - q: "How do I make usage metering idempotent when the event pipeline delivers at least once?"
+    a: "Give every usage event a stable ID at the source, generated once when the event happens and never on retry, and make the write a no-op for an ID already seen: MERGE, or INSERT with ON CONFLICT DO NOTHING, on event_id into the raw events table, then aggregate from that deduplicated table. Do not deduplicate on timestamps or payload hashes alone, because two genuine events can share both. Keep the deduplication window at least as long as the longest redelivery you have observed, and bill from the deduplicated aggregate rather than from a counter that increments per message, because a counter cannot be made idempotent after the fact."
   - q: "What does idempotent mean for a data pipeline?"
     a: "Running it once or five times over the same input produces the same correct end state. Rerunning yesterday's load doesn't duplicate yesterday's rows; replaying a failed week converges to the same tables as an incident-free week. It's the property that makes retries and backfills safe."
   - q: "What are the main techniques for pipeline idempotency?"

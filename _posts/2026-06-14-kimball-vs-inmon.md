@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Kimball and Inmon differ on one decision: build dimensional marts bottom-up, or a normalized enterprise warehouse top-down. The trade-off, and the modern blend."
 date: 2026-06-14
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-24
 faq:
+  - q: "How do Kimball, Inmon, Data Vault and the medallion architecture compare?"
+    a: "They answer different questions, so they combine more than they compete. Inmon integrates everything into a normalized enterprise warehouse first. Kimball builds dimensional star schemas per business process, integrated through conformed dimensions. Data Vault is an integration-layer technique of hubs, links and satellites, built to absorb changing sources and keep full history. Medallion is a layering convention of bronze raw data, silver cleaned data and gold consumption tables; it says where data sits, not how it is modelled. A common modern stack uses medallion layers, with a Data Vault or Inmon-style silver layer and Kimball star schemas in gold."
   - q: "What is the main difference between Kimball and Inmon?"
     a: "Direction. Inmon is top-down: build one normalized, integrated enterprise data warehouse first, then derive dimensional data marts from it. Kimball is bottom-up: build dimensional data marts for individual business processes directly, and integrate them through conformed dimensions. Inmon front-loads integration; Kimball front-loads delivery."
   - q: "Which is better, Kimball or Inmon?"

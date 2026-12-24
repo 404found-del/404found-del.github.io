@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Engineering"
 description: "Reverse ETL syncs modelled warehouse data back into CRMs, ad platforms, and support tools — so business teams act on it where they work. How it works, and its risks."
 date: 2026-07-17 12:00:00 +0530
-last_modified_at: 2026-07-26
+last_modified_at: 2026-12-24
 faq:
+  - q: "How do I stop reverse ETL from syncing bad data into a production CRM?"
+    a: "Treat each sync as a deployment, not a copy. Sync only from tested, governed models, never from ad-hoc queries. Run data tests before the sync, such as null and uniqueness checks and a row-count change against the previous run, and block the sync when they fail. Use the tool's diff or incremental mode so only changed records are sent. Write only to fields the warehouse owns, never to fields that sales edits by hand. Cap how many records a single run may update, so one bad join cannot overwrite the whole CRM. Alert on failures and on unusually large syncs. Most reverse ETL incidents are a broken upstream model synced faithfully."
   - q: "What is reverse ETL in simple terms?"
     a: "Pipelines that move data out of the warehouse and into the operational tools where business teams work — customer segments into the CRM, churn scores into the support desk, audiences into ad platforms. Every other pipeline feeds the warehouse; reverse ETL makes the warehouse feed everything else."
   - q: "How is reverse ETL different from ETL or ELT?"

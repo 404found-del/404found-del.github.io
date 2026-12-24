@@ -4,8 +4,10 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Glue is the zero-effort default inside AWS; Unity Catalog buys deeper governance for platform commitment. Both now speak Iceberg REST, and they federate."
 date: 2026-08-08 09:00:00 +0530
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-24
 faq:
+  - q: "What are the alternatives to AWS Glue Data Catalog?"
+    a: "For Iceberg tables the main alternatives are Unity Catalog, the deepest governance and the natural choice in a Databricks-centred estate; Apache Polaris, the vendor-neutral Apache project, self-hosted or managed through Snowflake Horizon Catalog or Dremio; Nessie, when you want Git-style branching of the whole catalog; and lighter open-source Iceberg REST catalogs such as Lakekeeper. Hive Metastore is the legacy option most teams are moving away from. The deciding question is the same one that makes Glue the default inside AWS: which engines must read and write the tables, and who should own the access policies."
   - q: "What is the difference between Unity Catalog and AWS Glue Data Catalog?"
     a: "Glue Data Catalog is a serverless metastore native to AWS, governed by IAM, with crawlers that register tables automatically. Unity Catalog is Databricks' governance layer, now open-sourced under the Linux Foundation, offering fine-grained access control, lineage, and audit across data and AI assets in one place. Glue is the lower-effort choice inside AWS; Unity is the deeper governance choice, priced in platform commitment."
   - q: "Can Unity Catalog and AWS Glue work together?"

@@ -4,13 +4,15 @@ kicker: "Field Notes"
 topic: "Engineering"
 description: "Received wisdom says ORC compresses better. Measured at matched codecs on 3M rows, Parquet was 23-26% smaller and faster on every axis. Here's the honest call."
 date: 2026-08-08 07:00:00 +0530
-last_modified_at: 2026-08-08
+last_modified_at: 2026-12-24
 benchmark:
   script: "file-format-benchmark.py"
   results: "results-2026-07-26.json"
   setup: "pyarrow 25.0.0 · 3,000,000 rows × 11 columns"
   run: "July 26, 2026"
 faq:
+  - q: "Parquet vs ORC vs Delta for Spark tables: which should I use?"
+    a: "Delta is not a third file format. It is a table format, and a Delta table stores its data as Parquet files. So the choice for Spark is two decisions. The file format: Parquet, which was 23 to 26 percent smaller than ORC at matched compression in this benchmark and is the default across the Spark ecosystem. Then a table format on top, Delta or Iceberg, if you need ACID writes, schema evolution and time travel. ORC remains a reasonable choice inside a Hive-centred stack that already expects it."
   - q: "Is Parquet or ORC better?"
     a: "For a new lakehouse, Parquet, and by a wider margin than the usual advice suggests. Benchmarked at matched compression codecs on a realistic 3-million-row table, Parquet was 23-26% smaller than ORC, wrote faster, and scanned faster. ORC remains the right choice where a Hive-centric stack already expects it, or where you need Hive's ACID support, but the common claim that ORC compresses better did not survive measurement."
   - q: "Does ORC compress better than Parquet?"
