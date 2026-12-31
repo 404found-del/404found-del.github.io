@@ -1,8 +1,7 @@
 ---
 layout: default
 ---
-{%- assign words = content | number_of_words -%}
-{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+{%- include reading-time.html html=content -%}
 
 {%- comment -%}
   Table of contents, built at build time from the rendered <h2 id="..."> headings

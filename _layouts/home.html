@@ -49,8 +49,7 @@ layout: default
   {%- for url in site.most_read -%}
   {%- assign featured = site.posts | where: "url", url | first -%}
   {%- if featured -%}
-  {%- assign words = featured.content | number_of_words -%}
-  {%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+  {%- include reading-time.html html=featured.content -%}
   <a class="essay-row reveal" href="{{ featured.url | relative_url }}">
     <span class="essay-row__no">★</span>
     <span class="essay-row__body">
@@ -77,8 +76,7 @@ layout: default
 
 <section class="wrap essays">
   {%- for post in site.posts limit: 8 -%}
-  {%- assign words = post.content | number_of_words -%}
-  {%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+  {%- include reading-time.html html=post.content -%}
   <a class="essay-row reveal" href="{{ post.url | relative_url }}">
     <span class="essay-row__no">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
     <span class="essay-row__body">

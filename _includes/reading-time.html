@@ -1,0 +1,17 @@
+{%- comment -%} Sets `minutes` for include.html (rendered post HTML). {%- endcomment -%}
+{%- comment -%}
+  Count prose only: inline SVG diagrams carry <title>, <desc> and label text
+  (twice, mobile + desktop) that number_of_words would otherwise count.
+{%- endcomment -%}
+{%- assign words = 0 -%}
+{%- assign svg_chunks = include.html | split: "<svg" -%}
+{%- for chunk in svg_chunks -%}
+  {%- if forloop.first -%}
+    {%- assign prose = chunk -%}
+  {%- else -%}
+    {%- assign prose = chunk | split: "</svg>" | last -%}
+  {%- endif -%}
+  {%- assign n = prose | strip_html | number_of_words -%}
+  {%- assign words = words | plus: n -%}
+{%- endfor -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}

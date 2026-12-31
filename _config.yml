@@ -128,8 +128,9 @@ plugins:
 image: /assets/og-default.png
 logo: /assets/logo.png
 
-twitter:
-  card: summary_large_image
+# No twitter: block on purpose. jekyll-seo-tag emits twitter:card
+# (summary_large_image whenever a page has an image) without it, but with it
+# also emits twitter:site, which renders as a bare "@" when no username is set.
 
 social:
   name: "dataarchitect.studio"
