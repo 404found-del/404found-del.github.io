@@ -4,7 +4,7 @@ kicker: "Field Notes"
 topic: "Architecture"
 description: "Kimball builds the warehouse one business process at a time, joined by conformed dimensions. The four-step design, the bus matrix, a worked example, and its marts."
 date: 2026-11-26 09:00:00 +0530
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-31
 faq:
   - q: "What is the Kimball methodology?"
     a: "Ralph Kimball's approach to building a data warehouse bottom-up. Instead of first modelling the whole enterprise, you build a dimensional star schema for one business process at a time, such as orders, then shipments, then returns, and make them work together by sharing conformed dimensions like date, customer and product. The plan that keeps the pieces aligned is the enterprise bus matrix. Integration happens through shared dimensions rather than through a separate normalized warehouse."
@@ -179,7 +179,9 @@ to mean the same thing in four separate fact tables, so it gets designed once,
 with input from all four, before the first of them ships. The matrix is the whole
 enterprise model Kimball asks for, and it fits on one page — which is the point.
 It's also the best single document for explaining a warehouse to someone new,
-which is a good test of whether yours still matches reality.
+which is a good test of whether yours still matches reality. How each row
+gets delivered, from requirements to go-live and round again, is the
+[data warehouse lifecycle](/essays/data-warehouse-lifecycle/).
 
 ## A worked example
 
